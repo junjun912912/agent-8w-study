@@ -1,0 +1,33 @@
+# ============================================================
+# docker-compose-week01.yml — Task B10 week01 容器化编排
+# 设计原则（遵循 02_spec.md 第 5 节）：
+#   1. 外部端口通过环境变量注入（不写死）
+#   2. chroma_data volume 挂载，运行时数据持久化
+#   3. 无硬编码密钥，所有配置走 .env.local
+# ============================================================
+
+services:
+  rag-api:
+    build:
+      context: .
+      dockerfile: week01/Dockerfile
+    container_name: agent-8w-week01-rag-api
+    image: agent-8w-week01:latest
+    restart: unless-stopped
+    # 端口映射：宿主机 ${WEEK01_PORT:-8001} → 容器 8001
+    ports:
+      - "${WEEK01_PORT:-8001}:8001"
+    # 环境变量（从 .env.local 读取，fallback 到 .env.example 或默认值）
+    env_file:
+      - .env.local
+    # runtime 数据持久化
+    volumes:
+      - ./chroma_data:/app/chroma_data
+    # 健康检查
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
