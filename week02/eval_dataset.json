@@ -1,0 +1,55 @@
+{
+  "dataset_name": "agent-8w-study-week01-ragas",
+  "description": "基于 week01/demo.pdf RAG 教程内容构建的评估数据集。每条包含 question + expected_grounded（True=文档内问题）",
+  "ragas_version": "0.1-heuristic",
+  "items": [
+    {
+      "id": "Q01",
+      "question": "what is retrieval augmented generation RAG",
+      "expected_grounded": true,
+      "expected_keywords": ["retrieval", "augmented", "generation"]
+    },
+    {
+      "id": "Q02",
+      "question": "how does RAG reduce hallucination",
+      "expected_grounded": true,
+      "expected_keywords": ["grounded", "retrieved", "context", "reduces"]
+    },
+    {
+      "id": "Q03",
+      "question": "what are the five stages of a typical RAG pipeline",
+      "expected_grounded": true,
+      "expected_keywords": ["document loading", "text splitting", "embedding", "retrieval", "generation"]
+    },
+    {
+      "id": "Q04",
+      "question": "what is a good chunk size for text splitting",
+      "expected_grounded": true,
+      "expected_keywords": ["300", "1000", "chunk", "embedding"]
+    },
+    {
+      "id": "Q05",
+      "question": "which vector database is good for lightweight local development",
+      "expected_grounded": true,
+      "expected_keywords": ["chroma", "local", "development"]
+    },
+    {
+      "id": "Q06",
+      "question": "who invented pizza",
+      "expected_grounded": false,
+      "expected_keywords": ["NOT_FOUND"]
+    },
+    {
+      "id": "Q07",
+      "question": "what is the capital of Australia",
+      "expected_grounded": false,
+      "expected_keywords": ["NOT_FOUND"]
+    },
+    {
+      "id": "Q08",
+      "question": "what is the role of faithfulness in RAG evaluation",
+      "expected_grounded": true,
+      "expected_keywords": ["faithfulness", "hallucination", "metric"]
+    }
+  ]
+}
