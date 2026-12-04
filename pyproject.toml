@@ -5,9 +5,14 @@ description = "AI Agent & RAG 全链路学习项目，覆盖基础 RAG、Agent�
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "fastapi>=0.165.1",
+    "httpx>=0.29.0",
+    "langchain>=1.0",
+    "langgraph>=1.2.25",
     "loguru>=0.8.0",
     "pydantic>=2.14.4",
     "python-dotenv>=1.2.4",
+    "uvicorn>=0.55.0",
 ]
 
 [build-system]
