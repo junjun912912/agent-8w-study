@@ -1,0 +1,26 @@
+# ============================================================
+# compose-verify.yml — Task B3 最小 Docker Compose 测试 yaml
+# 用途：验证当前机器的 docker compose 能否正确解析 / 启动一个简单服务
+# 设计原则（遵循 02_spec.md 第 5 节）：
+#   1. 使用现成镜像（无需本地 build）
+#   2. 外部端口通过环境变量注入，不写死
+#   3. 无硬编码密钥 / token
+#   4. 服务名简洁，便于 compose ps / compose logs 查看
+# ============================================================
+
+services:
+  nginx-verify:
+    image: nginx:alpine
+    container_name: agent-8w-verify-nginx
+    ports:
+      - "${VERIFY_PORT:-8080}:80"
+    environment:
+      NGINX_HOST: localhost
+      NGINX_PORT: "80"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
