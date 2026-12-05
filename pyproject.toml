@@ -13,6 +13,7 @@ dependencies = [
     "langgraph>=1.2.25",
     "loguru>=0.8.0",
     "pydantic>=2.14.4",
+    "pymilvus>=3.0.4",
     "pypdf>=7.2.0",
     "python-dotenv>=1.2.4",
     "pyyaml>=6.0.4",
