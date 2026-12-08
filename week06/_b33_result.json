@@ -1,0 +1,14 @@
+{
+  "mode": "dry-run",
+  "agents_count": 3,
+  "tasks_count": 3,
+  "all_roles": [
+    "旅行规划师",
+    "预算分析师",
+    "活动推荐专员"
+  ],
+  "all_goals_nonempty": true,
+  "all_backstories_nonempty": true,
+  "tasks_ordered_by_context": true,
+  "crew_assembled": true
+}

@@ -1,0 +1,7 @@
+{
+  "mode": "mock",
+  "rounds": 9,
+  "final_writer_output": "新版本加入了 Agentic RAG 架构图，以及 deep research 模式的实现要点。",
+  "final_critic_feedback": "数据支撑不够——引用了 2023 年的论文，2025 年有新的 RAGAS v0.2 评估框架。",
+  "message_count": 9
+}

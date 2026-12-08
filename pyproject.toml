@@ -6,7 +6,9 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "aiohttp>=3.14.5",
+    "autogen==0.14.1",
     "chromadb>=1.5.9",
+    "crewai>=0.193.2",
     "fastapi>=0.165.1",
     "fpdf2>=2.9.0",
     "httpx>=0.29.0",
