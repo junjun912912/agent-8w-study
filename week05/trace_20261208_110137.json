@@ -1,0 +1,95 @@
+{
+  "project": "agent-8w-study",
+  "timestamp": "2026-12-08T03:01:37.812451+00:00",
+  "offline": true,
+  "traces": [
+    {
+      "run_id": "local-3e2d4a17374f",
+      "name": "trace_demo.full_pipeline",
+      "run_type": "chain",
+      "inputs": {
+        "question": "retrieval augmented generation 是什么？"
+      },
+      "start_time": "2026-12-08T03:01:37.540085+00:00",
+      "extra": {
+        "source": "week05/trace_demo.py",
+        "version": "0.1.0"
+      },
+      "outputs": {
+        "final_answer": "📚 根据内部知识库（demo.pdf）检索到的内容：\n\n  [1] Chapter 1: Introduction to RAG\nRetrieval-Augmented Generation (RAG) is a technique that combines information retrieval with text\ngeneration. The core ...\n  [2] me the context window for the LLM generation step.Chapter 5: Generation and Evaluation\nThe final stage combines retrieved context with the original us...",
+        "success": true
+      },
+      "end_time": "2026-12-08T03:01:37.812349+00:00",
+      "status": "success"
+    },
+    {
+      "run_id": "local-a2e48ca2cfa7",
+      "name": "step.hyde_transform",
+      "run_type": "tool",
+      "inputs": {
+        "query": "retrieval augmented generation 是什么？"
+      },
+      "start_time": "2026-12-08T03:01:37.540387+00:00",
+      "extra": {},
+      "outputs": {
+        "hyde_doc": "Hypothetical document answering: retrieval augmented generation 是什么？. This document provides a compr"
+      },
+      "end_time": "2026-12-08T03:01:37.540756+00:00",
+      "status": "success"
+    },
+    {
+      "run_id": "local-930f808d4406",
+      "name": "step.rag_core.ask",
+      "run_type": "chain",
+      "inputs": {
+        "question": "retrieval augmented generation 是什么？",
+        "hyde_doc": "Hypothetical document answering: retrieval augment"
+      },
+      "start_time": "2026-12-08T03:01:37.540760+00:00",
+      "extra": {},
+      "outputs": {
+        "grounded": true,
+        "answer": "根据检索到的文档内容，RAG 全称是 **Retrieval-Augmented Generation（检索增强生成）**。它的核心思想是：当用户提出问题时，先通过信息检索（retrieval）从向量数据库中找到最相关的文档片段，再把这些片段作为上下文提供给 LLM，让生成（generation）的答案能够锚定在真实资料上，从而减少幻觉。\n\n典型 RAG pipeline 包含五个阶段：Docum"
+      },
+      "end_time": "2026-12-08T03:01:37.796373+00:00",
+      "status": "success"
+    },
+    {
+      "run_id": "local-e5fc9de9f56d",
+      "name": "step.research_agent.route",
+      "run_type": "agent",
+      "inputs": {
+        "question": "retrieval augmented generation 是什么？"
+      },
+      "start_time": "2026-12-08T03:01:37.796381+00:00",
+      "extra": {},
+      "outputs": {
+        "source": "vector",
+        "answer": "📚 根据内部知识库（demo.pdf）检索到的内容：\n\n  [1] Chapter 1: Introduction to RAG\nRetrieval-Augmented Generation (RAG) is a technique that combines information retrieval with text\ngeneration. The core ...\n  [2] me the"
+      },
+      "end_time": "2026-12-08T03:01:37.812319+00:00",
+      "status": "success"
+    },
+    {
+      "run_id": "local-43beeb3ef49d",
+      "name": "step.final_fusion",
+      "run_type": "chain",
+      "inputs": {
+        "results_keys": [
+          "hyde_doc",
+          "rag_answer",
+          "grounded",
+          "research_answer",
+          "source"
+        ]
+      },
+      "start_time": "2026-12-08T03:01:37.812327+00:00",
+      "extra": {},
+      "outputs": {
+        "final_answer": "📚 根据内部知识库（demo.pdf）检索到的内容：\n\n  [1] Chapter 1: Introduction to RAG\nRetrieval-Augmented Generation (RAG) is a technique that combines information retrieval with text\ngeneration. The core ...\n  [2] me the"
+      },
+      "end_time": "2026-12-08T03:01:37.812339+00:00",
+      "status": "success"
+    }
+  ]
+}

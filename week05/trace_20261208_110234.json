@@ -1,0 +1,95 @@
+{
+  "project": "agent-8w-study",
+  "timestamp": "2026-12-08T03:02:34.954796+00:00",
+  "offline": true,
+  "traces": [
+    {
+      "run_id": "local-10561a8054f8",
+      "name": "trace_demo.full_pipeline",
+      "run_type": "chain",
+      "inputs": {
+        "question": "..."
+      },
+      "start_time": "2026-12-08T03:02:34.652721+00:00",
+      "extra": {
+        "source": "week05/trace_demo.py",
+        "version": "0.1.0"
+      },
+      "outputs": {
+        "final_answer": "🌐 根据模拟搜索工具返回的结果：\n\n  [1] [FakeSearch] 通用搜索结果\n      关于 '...'，搜索引擎返回了若干相关网页。（这是 FakeSearchTool 模拟的占位结果）...",
+        "success": true
+      },
+      "end_time": "2026-12-08T03:02:34.954697+00:00",
+      "status": "success"
+    },
+    {
+      "run_id": "local-63c9e24ee184",
+      "name": "step.hyde_transform",
+      "run_type": "tool",
+      "inputs": {
+        "query": "..."
+      },
+      "start_time": "2026-12-08T03:02:34.653015+00:00",
+      "extra": {},
+      "outputs": {
+        "hyde_doc": "Hypothetical document answering: .... This document provides a comprehensive overview of the topic, "
+      },
+      "end_time": "2026-12-08T03:02:34.653179+00:00",
+      "status": "success"
+    },
+    {
+      "run_id": "local-81f01efbcc9b",
+      "name": "step.rag_core.ask",
+      "run_type": "chain",
+      "inputs": {
+        "question": "...",
+        "hyde_doc": "Hypothetical document answering: .... This documen"
+      },
+      "start_time": "2026-12-08T03:02:34.653183+00:00",
+      "extra": {},
+      "outputs": {
+        "grounded": false,
+        "answer": "根据我检索到的文档内容，**我无法回答这个问题**。文档中没有相关信息，我不应该编造内容。请尝试换一个问题，或者上传包含相关内容的文档后再问。"
+      },
+      "end_time": "2026-12-08T03:02:34.939370+00:00",
+      "status": "success"
+    },
+    {
+      "run_id": "local-66a061fd8b45",
+      "name": "step.research_agent.route",
+      "run_type": "agent",
+      "inputs": {
+        "question": "..."
+      },
+      "start_time": "2026-12-08T03:02:34.939381+00:00",
+      "extra": {},
+      "outputs": {
+        "source": "search",
+        "answer": "🌐 根据模拟搜索工具返回的结果：\n\n  [1] [FakeSearch] 通用搜索结果\n      关于 '...'，搜索引擎返回了若干相关网页。（这是 FakeSearchTool 模拟的占位结果）..."
+      },
+      "end_time": "2026-12-08T03:02:34.954666+00:00",
+      "status": "success"
+    },
+    {
+      "run_id": "local-2d43e1581d0f",
+      "name": "step.final_fusion",
+      "run_type": "chain",
+      "inputs": {
+        "results_keys": [
+          "hyde_doc",
+          "rag_answer",
+          "grounded",
+          "research_answer",
+          "source"
+        ]
+      },
+      "start_time": "2026-12-08T03:02:34.954674+00:00",
+      "extra": {},
+      "outputs": {
+        "final_answer": "🌐 根据模拟搜索工具返回的结果：\n\n  [1] [FakeSearch] 通用搜索结果\n      关于 '...'，搜索引擎返回了若干相关网页。（这是 FakeSearchTool 模拟的占位结果）..."
+      },
+      "end_time": "2026-12-08T03:02:34.954687+00:00",
+      "status": "success"
+    }
+  ]
+}
