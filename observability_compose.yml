@@ -1,0 +1,61 @@
+# =============================================================================
+# Task B29 observability_compose.yml
+# Prometheus + Grafana 编排
+# =============================================================================
+# 验收：compose 拉起后 Grafana 可加载 Prometheus 指标图表
+#       （metrics_api.py 的 5 个 Prometheus 指标作为数据源）
+#
+# 使用：
+#   # 1. 先启动 metrics_api.py（目标服务）
+#   uv run python week05/metrics_api.py --port 8020 &
+#
+#   # 2. 收集 Prometheus + 启动 compose
+#   uv run python week05/metrics_api.py --port 8020 &
+#   docker compose -f observability_compose.yml up -d
+#
+#   # 3. 打开 Grafana
+#   open http://localhost:3000  (admin / admin123)
+#   → 已自动 provision 好 Prometheus datasource + Agent-8W Dashboard
+#
+# =============================================================================
+version: "3.9"
+
+services:
+  # --- Prometheus 指标采集 ---
+  prometheus:
+    image: prom/prometheus:v2.53.2
+    container_name: agent-8w-prometheus
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=7d"
+      - "--web.enable-lifecycle"
+    restart: unless-stopped
+
+  # --- Grafana 可视化 ---
+  grafana:
+    image: grafana/grafana:10.4.2
+    container_name: agent-8w-grafana
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: "${GF_USER:-admin}"
+      GF_SECURITY_ADMIN_PASSWORD: "${GF_PASSWORD:-admin123}"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SERVER_ROOT_URL: http://localhost:${GRAFANA_PORT:-3000}
+    volumes:
+      - grafana_data:/var/lib/grafana
+      # 自动 provision datasource + dashboard
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  prometheus_data:
+  grafana_data:

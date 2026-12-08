@@ -1,0 +1,13 @@
+# =============================================================================
+# Grafana dashboard provider — 自动加载 dashboards/*.json
+# =============================================================================
+apiVersion: 1
+
+providers:
+  - name: agent8w
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: true
+    updateIntervalSeconds: 10
+    allowUiUpdates: false

@@ -1,0 +1,40 @@
+# =============================================================================
+# Prometheus scrape config for Agent-8W-Study
+# =============================================================================
+# 抓取 metrics_api.py / async_rag_api.py 的 /metrics 端点
+# =============================================================================
+global:
+  scrape_interval: 5s
+  evaluation_interval: 15s
+  scrape_timeout: 3s
+
+# ---- Week05 metrics_api（B28）----
+scrape_configs:
+  - job_name: "agent8w-metrics-api"
+    static_configs:
+      - targets:
+          - "host.docker.internal:8020"   # macOS Docker Desktop host DNS
+          - "host.docker.internal:8021"
+        labels:
+          service: "metrics_api"
+          week: "week05"
+          env: "dev"
+    metrics_path: "/metrics"
+
+  # ---- Week04 async_rag_api（B25）----
+  - job_name: "agent8w-async-rag"
+    static_configs:
+      - targets:
+          - "host.docker.internal:8010"
+          - "host.docker.internal:8011"
+        labels:
+          service: "async_rag_api"
+          week: "week04"
+          env: "dev"
+    metrics_path: "/metrics"
+    scrape_interval: 3s   # API 更频繁抓
+
+  # ---- Prometheus self ----
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
