@@ -49,7 +49,7 @@ def check_utils_package() -> list[tuple[bool, str]]:
 
     # logger
     try:
-        from utils.logger import get_logger
+        from observability.utils.logger import get_logger
         lg = get_logger("check_env", trace_id="env-check")
         results.append((True, "utils.logger.get_logger OK"))
     except Exception as e:
@@ -57,7 +57,7 @@ def check_utils_package() -> list[tuple[bool, str]]:
 
     # env
     try:
-        from utils.env import load_env, get_env
+        from observability.utils.env import load_env, get_env
         load_env()
         _ = get_env("LLM_API_KEY", default="")
         results.append((True, "utils.env OK"))
@@ -66,7 +66,7 @@ def check_utils_package() -> list[tuple[bool, str]]:
 
     # sanitize
     try:
-        from utils.sanitize import sanitize_user_input, is_prompt_injection_attempt
+        from observability.utils.sanitize import sanitize_user_input, is_prompt_injection_attempt
         # 正常输入应原样返回
         clean = sanitize_user_input("hello world")
         # 注入尝试应被识别
