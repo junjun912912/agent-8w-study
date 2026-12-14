@@ -1,0 +1,25 @@
+{
+  "mode": "dry-run",
+  "query": "2025 Agentic AI 市场格局",
+  "agents_count": 5,
+  "tasks_count": 5,
+  "agents": [
+    "数据分析师",
+    "市场分析师",
+    "竞品分析师",
+    "投资顾问",
+    "报告撰写专家"
+  ],
+  "tasks_order": [
+    "数据分析师",
+    "市场分析师",
+    "竞品分析师",
+    "投资顾问",
+    "报告撰写专家"
+  ],
+  "all_goals_nonempty": true,
+  "all_backstories_nonempty": true,
+  "tasks_have_context": true,
+  "crew_assembled": true,
+  "generated_at": "2026-12-08T15:51:24.733467"
+}
