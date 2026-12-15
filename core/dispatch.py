@@ -140,15 +140,16 @@ class ToolRegistry:
                 )
             return perm_result
 
-        # 2. Cost Guard 检查
+        # 2. Cost Guard 检查（B43）
         if cost_guard is not None:
             est_in = sum(len(str(v)) for v in args.values())
-            ok, reason = cost_guard.check_call(est_in)
+            est_out = schema.cost_guard.get("token_budget_per_trajectory", 0) if schema.cost_guard else 0
+            ok, reason = cost_guard.check_call(est_in, est_out)
             if not ok:
                 return SafeReturn.fail(
                     error=reason or "token 预算耗尽",
                     error_type="cost_guard",
-                    failure_type=FailureType.RULE_CONFLICT,
+                    failure_type=FailureType.CONTEXT_POLLUTION,  # 预算耗尽 → 上下文污染类
                     user_message="⚠️ token 预算耗尽，无法继续调用工具。",
                 )
 
