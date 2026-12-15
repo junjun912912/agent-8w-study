@@ -14,6 +14,8 @@ core/dispatch.py — 工具注册表 + 七字段 schema 校验
 
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import re
 from dataclasses import dataclass, field
@@ -57,6 +59,7 @@ class ToolRegistry:
     def __init__(self) -> None:
         self._tools: dict[str, dict] = {}  # name → {handler, schema, intent_match}
         self._intent_map: dict[str, list[str]] = {}  # intent → [tool_name]
+        self._pending_confirmations: dict[str, tuple[str, dict]] = {}  # confirm_token → (tool_name, args)
 
     def register(
         self,
@@ -112,6 +115,29 @@ class ToolRegistry:
         # 1. 权限拦截
         perm_result = check_permission(schema.permission_tier, tool_name, args)
         if perm_result is not None:
+            # DRY_RUN_CONFIRM / EXPLICIT_CONFIRM → 生成 confirm_token 并存储到 pending
+            if schema.permission_tier in (PermissionTier.DRY_RUN_CONFIRM,
+                                          PermissionTier.EXPLICIT_CONFIRM):
+                # 生成 confirm_token = args 哈希（写类幂等）
+                args_hash = hashlib.sha256(
+                    (tool_name + json.dumps(args, sort_keys=True, default=str)).encode()
+                ).hexdigest()[:12]
+                confirm_token = f"cfm_{args_hash}"
+                self._pending_confirmations[confirm_token] = (tool_name, args)
+                # 覆盖 permission 返回：带 preview + confirm_token
+                preview = {
+                    "tool": tool_name,
+                    "args_received": args,
+                    "planned_action": f"执行 {tool_name}，预计影响 1 条记录",
+                    "confirm_token": confirm_token,
+                }
+                return SafeReturn.fail(
+                    error=f"工具 {tool_name} 需要确认",
+                    error_type="permission",
+                    failure_type=FailureType.RULE_CONFLICT,
+                    user_message=f"📋 以下是拟执行的变更预览，请确认后再执行。confirm_token={confirm_token}",
+                    preview=preview,
+                )
             return perm_result
 
         # 2. Cost Guard 检查
@@ -172,6 +198,62 @@ class ToolRegistry:
                 best_tool = name
                 break
         return best_tool
+
+    def confirm(self, tool_name: str, args: dict, *, confirm_token: str) -> SafeReturn:
+        """二次确认后真正执行写类工具（B40：DRY_RUN_CONFIRM → confirm 流程）。
+
+        Args:
+            tool_name: 工具名
+            args: 调用参数
+            confirm_token: 从 preview 返回的 confirm_token
+
+        Returns:
+            SafeReturn：ok=True 代表真正执行成功；ok=False 代表 token 无效 / 已过期
+        """
+        pending = self._pending_confirmations.pop(confirm_token, None)
+        if pending is None:
+            return SafeReturn.fail(
+                error=f"confirm_token 无效或已过期: {confirm_token}",
+                error_type="permission",
+                failure_type=FailureType.RULE_CONFLICT,
+                user_message="🔒 确认令牌无效，请重新发起变更请求。",
+            )
+
+        pending_tool, pending_args = pending
+        if pending_tool != tool_name or pending_args != args:
+            return SafeReturn.fail(
+                error="confirm_token 与当前调用参数不匹配",
+                error_type="permission",
+                failure_type=FailureType.RULE_CONFLICT,
+                user_message="🔒 参数不匹配，拒绝执行。",
+            )
+
+        tool = self._tools.get(tool_name)
+        if not tool:
+            return SafeReturn.fail(
+                error=f"未注册工具: {tool_name}",
+                failure_type=FailureType.TOOL_MISSELECT,
+            )
+
+        # 跳过权限拦截（已经 confirm 过了），直接执行 handler
+        import time
+        t0 = time.perf_counter()
+        try:
+            raw_result = tool["handler"](**args)
+            latency_ms = (time.perf_counter() - t0) * 1000
+            return SafeReturn.success(
+                raw_result, latency_ms=latency_ms, tool=tool_name,
+                confirmed=True, confirm_token=confirm_token,
+            )
+        except Exception as e:
+            latency_ms = (time.perf_counter() - t0) * 1000
+            return SafeReturn.fail(
+                error=str(e),
+                error_type="tool",
+                failure_type=FailureType.TOOL_MISSELECT,
+                latency_ms=latency_ms,
+                tool=tool_name,
+            )
 
 
 # 全局单例
