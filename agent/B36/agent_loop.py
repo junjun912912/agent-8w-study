@@ -24,6 +24,7 @@ from typing import Any, Dict, List, Literal, Optional, Annotated
 from loguru import logger
 from typing_extensions import TypedDict
 from langgraph.graph import StateGraph, END
+from langgraph.checkpoint.sqlite import SqliteSaver  # B39
 
 ROOT = Path(__file__).resolve().parent.parent.parent.parent
 if str(ROOT) not in sys.path:
@@ -36,6 +37,9 @@ from business.customer_service.B34.app.rag_fallback import RAGFallback  # noqa: 
 # B37 新增：dispatch 单例 + 注册表（七字段 schema）
 from core.dispatch import dispatch  # noqa: E402
 from agent.B37.tools import register_all_tools  # noqa: E402
+
+# B38/B39 新增：上下文裁剪 + 会话持久化
+from core.context_builder import ContextBuilder  # noqa: E402
 
 
 # ===========================================================================
@@ -55,6 +59,10 @@ class AgentState(TypedDict, total=False):
     tools_used: List[str]                         # 调用过的工具
     step_count: int                               # 当前步数
     max_steps: int                                # 步数上限
+    # B39 新增
+    history: List[Dict[str, str]]                 # [{role: "user"/"ai", content: "..."}]
+    context_segments: List[Dict[str, Any]]        # B38 context_builder 输出的五段
+    rag_contexts: List[str]                       # RAG 检索片段（B38 组装用）
 
 
 # ===========================================================================
@@ -136,9 +144,19 @@ class CustomerAgentLoop:
       - max_steps 强制截断（默认 5 步）
     """
 
-    def __init__(self) -> None:
+    def __init__(self, checkpointer_db: str = ":memory:") -> None:
+        """初始化 Agent Loop。
+
+        Args:
+            checkpointer_db: sqlite 路径（":memory:" = 降级内存，双模降级）
+        """
         # B37：注册 4 个工具 + 七字段 schema（dispatch 单例）
         register_all_tools()
+        # B38：上下文裁剪器
+        self._cb = ContextBuilder()
+        # B39：SqliteSaver（with ... as 上下文管理器 → 拿到真实 saver）
+        self._saver_ctx = SqliteSaver.from_conn_string(checkpointer_db)
+        self._saver = self._saver_ctx.__enter__()
         self.graph = self._build_graph()
 
     # ---- Graph 构建 ----
@@ -166,7 +184,8 @@ class CustomerAgentLoop:
         )
         sg.add_edge("final", END)
 
-        return sg.compile()
+        # B39：编译时注入 checkpointer（thread_id 隔离会话 + 重启恢复）
+        return sg.compile(checkpointer=self._saver)
 
     def _route_after_continue(self, state: AgentState) -> str:
         return state.get("should_continue", "final")
@@ -273,38 +292,66 @@ class CustomerAgentLoop:
             "type": "final",
             "content": f"Agent 收敛: converged={converged} answer={answer[:100]}",
         })
+        # B39：追加 ai 回复到 history（让每轮 user + ai 完整）
+        history = list(state.get("history", []))
+        history.append({"role": "ai", "content": answer})
         logger.info(f"✅ [final] converged={converged} answer={answer[:60]}")
-        return {"answer": answer, "converged": converged, "steps": steps}
+        return {"answer": answer, "converged": converged, "steps": steps,
+                "history": history}
 
     # ---- invoke 入口 ----
-    def invoke(self, query: str, *, max_steps: int = 5, verbose: bool = False) -> Dict[str, Any]:
+    def invoke(self, query: str, *, max_steps: int = 5,
+               thread_id: str = "default", verbose: bool = False) -> Dict[str, Any]:
         """外部调用（API 层 / verify 用）。
 
         Args:
             query: 用户问题
             max_steps: 步数上限（收敛判据 ②）
+            thread_id: 会话隔离 ID（同 sqlite 文件里不同 thread_id = 独立会话）
             verbose: 是否打印链路
 
         Returns:
-            dict: {answer, steps, tools_used, converged}
+            dict: {answer, steps, tools_used, converged, history, context_segments, latency_ms}
         """
+        # B39：LangGraph checkpoint config（thread_id → 会话隔离）
+        config = {"configurable": {"thread_id": thread_id}}
+
+        # B39：从 checkpointer 读已有 history（thread_id 隔离）
+        history_before = self._load_history(thread_id)
+
+        # B38：用 context_builder 组装五段上下文（history → memory 段）
+        context_result = self._cb.build(
+            system="你是智能客服助手，用简体中文回答",
+            memory=[f"{h['role']}: {h['content']}" for h in history_before],
+            rag_contexts=[],   # RAG 片段由 tool_exec 动态补充（B38/B39 集成点）
+            tool_results=[],
+            current_turn=query,
+        )
+
         state: AgentState = {
             "query": query,
             "max_steps": max_steps,
             "steps": [],
             "tools_used": [],
             "step_count": 0,
+            "history": history_before + [{"role": "user", "content": query}],
+            "context_segments": context_result["segments"],
+            "rag_contexts": [],
         }
 
         if verbose:
             print(f"\n{'='*60}")
-            print(f"  🤖 B36 LangGraph Agent Loop 启动")
+            print(f"  🤖 B36 LangGraph Agent Loop (thread={thread_id})")
             print(f"{'='*60}")
             print(f"  🧑 用户: {query}")
 
         start = time.perf_counter()
-        final_state = self.graph.invoke(state)
+        # B39：graph.invoke 传 config → SqliteSaver 自动持久化
+        final_state = self.graph.invoke(state, config)
         latency_ms = (time.perf_counter() - start) * 1000
+
+        # B39：history 累计（本轮 user + ai）
+        final_history = self._load_history(thread_id)
 
         # verbose 模式打印完整 Thought→Action→Observation
         if verbose:
@@ -333,5 +380,19 @@ class CustomerAgentLoop:
             "intent": final_state.get("intent", ""),
             "route": final_state.get("route", ""),
             "latency_ms": round(latency_ms, 2),
+            "history": final_history,                       # B39
+            "context_segments": context_result["segments"],  # B38
+            "thread_id": thread_id,                         # B39
         }
         return result
+
+    def _load_history(self, thread_id: str) -> List[Dict[str, str]]:
+        """从 checkpointer 读已有 history（thread_id 隔离）。"""
+        try:
+            config = {"configurable": {"thread_id": thread_id}}
+            state = self.graph.get_state(config).values
+            h = state.get("history", [])
+            return [{"role": x.get("role", "user"), "content": x.get("content", "")}
+                    for x in h] if h else []
+        except Exception:
+            return []
