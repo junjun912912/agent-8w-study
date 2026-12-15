@@ -145,10 +145,40 @@ def create_tasks(crew_map: dict[str, Agent], query: str) -> list[Task]:
 # Step 3: 组装 + 运行
 # ===========================================================================
 def run_research(query: str = "2025 Agentic AI 市场格局", dry_run: bool = True) -> dict:
-    """组装 Crew + 运行（dry-run 只验证结构）。"""
+    """组装 Crew + 运行（dry-run 只验证结构）。
+
+    B48 新增：每次运行自动落盘 step_n.json + run_meta.json 到 outputs/run_{ts}/
+    """
+    # B48：每次运行创建独立输出目录
+    _b48_run_ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    _b48_run_dir = Path(__file__).resolve().parent / "outputs" / f"run_{_b48_run_ts}"
+    _b48_run_dir.mkdir(parents=True, exist_ok=True)
+
+    def _b48_dump_step(step_no: int, agent_name: str, task_desc: str,
+                       output: str = "", created_at: str = "") -> None:
+        """落盘单步产物（B48）。"""
+        step_data = {
+            "step_no": step_no,
+            "agent_name": agent_name,
+            "task_description": task_desc[:200],
+            "output": output[:200] if output else "",
+            "created_at": created_at or datetime.now().isoformat(),
+        }
+        (_b48_run_dir / f"step_{step_no}.json").write_text(
+            json.dumps(step_data, ensure_ascii=False, indent=2),
+        )
 
     crew_map = create_research_crew()
     tasks = create_tasks(crew_map, query)
+
+    # B48：dry-run 模式下每个 Task 也落盘（mock 输出）
+    for i, task in enumerate(tasks):
+        _b48_dump_step(
+            step_no=i + 1,
+            agent_name=task.agent.role,
+            task_desc=task.description,
+            output="(dry-run: 不调 LLM，只写 step_n.json 产物)",
+        )
 
     crew = Crew(
         agents=list(crew_map.values()),
@@ -182,6 +212,18 @@ def run_research(query: str = "2025 Agentic AI 市场格局", dry_run: bool = Tr
         print(f"  ✅ Tasks:  {out['tasks_count']}")
         print(f"  ✅ 依赖链: {out['tasks_have_context']} tasks 有 context")
         print(f"{'='*60}")
+        # B48：run_meta.json
+        run_meta = {
+            "run_id": f"run_{_b48_run_ts}",
+            "query": query,
+            "mode": "dry-run",
+            "steps_total": len(tasks),
+            "agents": [a.role for a in crew_map.values()],
+            "created_at": datetime.now().isoformat(),
+        }
+        (_b48_run_dir / "run_meta.json").write_text(
+            json.dumps(run_meta, ensure_ascii=False, indent=2),
+        )
         return out
 
     # 真实 LLM
@@ -197,6 +239,18 @@ def run_research(query: str = "2025 Agentic AI 市场格局", dry_run: bool = Tr
     reports_dir.mkdir(exist_ok=True)
     safe_query = query.replace("/", "_").replace(" ", "_")[:40]
     (reports_dir / f"{safe_query}.md").write_text(str(result))
+    # B48：真实模式也补 run_meta.json
+    run_meta = {
+        "run_id": f"run_{_b48_run_ts}",
+        "query": query,
+        "mode": "real",
+        "steps_total": len(tasks),
+        "agents": [a.role for a in crew_map.values()],
+        "created_at": datetime.now().isoformat(),
+    }
+    (_b48_run_dir / "run_meta.json").write_text(
+        json.dumps(run_meta, ensure_ascii=False, indent=2),
+    )
     return out
 
 

@@ -1,0 +1,7 @@
+{
+  "step_no": 2,
+  "agent_name": "市场分析师",
+  "task_description": "基于数据，做「LLM Agent 趋势」的市场分析：TAM/SAM/SOM、PESTEL、波特五力、关键驱动因素。",
+  "output": "(dry-run: 不调 LLM，只写 step_n.json 产物)",
+  "created_at": "2026-12-15T20:18:16.721311"
+}

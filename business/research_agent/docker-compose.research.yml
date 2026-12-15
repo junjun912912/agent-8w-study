@@ -1,0 +1,23 @@
+# B47 投研系统 Docker Compose
+# 端口走 env（02_spec.md §5：不写死）
+# 双模降级：无 LANGSMITH_API_KEY / OPENAI_API_KEY 时自动 dry-run
+
+services:
+  research-api:
+    build:
+      context: ../..
+      dockerfile: business/research_agent/Dockerfile
+    ports:
+      - "${RESEARCH_PORT:-8001}:${RESEARCH_PORT:-8001}"
+    environment:
+      - RESEARCH_PORT=${RESEARCH_PORT:-8001}
+      - LANGSMITH_API_KEY=${LANGSMITH_API_KEY:-}
+      - LANGSMITH_PROJECT=${LANGSMITH_PROJECT:-agent-8w-study}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - ../../outputs:/app/outputs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:${RESEARCH_PORT:-8001}/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

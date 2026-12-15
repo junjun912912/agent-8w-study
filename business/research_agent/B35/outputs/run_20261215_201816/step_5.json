@@ -1,0 +1,7 @@
+{
+  "step_no": 5,
+  "agent_name": "报告撰写专家",
+  "task_description": "把前面所有分析整合成《LLM Agent 趋势 投研报告》。结构：Executive Summary → 市场分析 → 竞品格局 → 投资建议 → 风险提示 → 附录数据。",
+  "output": "(dry-run: 不调 LLM，只写 step_n.json 产物)",
+  "created_at": "2026-12-15T20:18:16.721512"
+}
