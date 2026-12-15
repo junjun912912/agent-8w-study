@@ -29,9 +29,13 @@ ROOT = Path(__file__).resolve().parent.parent.parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-# 复用 B34 业务 handler（存量保留原则：不改 B34 service.py，只 import 底层 DB/RAG）
+# B34 复用（存量保留原则）
 from business.customer_service.B34.app.database import KnowledgeDB  # noqa: E402
 from business.customer_service.B34.app.rag_fallback import RAGFallback  # noqa: E402
+
+# B37 新增：dispatch 单例 + 注册表（七字段 schema）
+from core.dispatch import dispatch  # noqa: E402
+from agent.B37.tools import register_all_tools  # noqa: E402
 
 
 # ===========================================================================
@@ -133,7 +137,8 @@ class CustomerAgentLoop:
     """
 
     def __init__(self) -> None:
-        self._tools = _ToolHandlers()
+        # B37：注册 4 个工具 + 七字段 schema（dispatch 单例）
+        register_all_tools()
         self.graph = self._build_graph()
 
     # ---- Graph 构建 ----
@@ -181,33 +186,36 @@ class CustomerAgentLoop:
         return {"intent": intent, "steps": steps}
 
     def _node_route(self, state: AgentState) -> Dict[str, Any]:
-        """Action：intent → route（dispatch 表查工具名）。"""
+        """Action：intent → route（通过 dispatch 注册表动态查，开闭原则）。"""
+        query = state["query"]
         intent = state["intent"]
-        dispatch = {
-            "product_info": "product_info",
-            "exact_faq": "exact_faq",
-            "keyword_faq": "keyword_faq",
-            "rag_retrieve": "rag_retrieve",
-        }
-        route = dispatch.get(intent, "rag_retrieve")
+
+        # 动态匹配：先试 dispatch.match_intent（工具自声明的 intent_match 函数）
+        tool_from_dispatch = dispatch.match_intent(query)
+        # fallback：intent 名就是工具名
+        tool_names = {t["name"] for t in dispatch.list_tools()}
+        route = tool_from_dispatch or (intent if intent in tool_names else "rag_retrieve")
+
         steps = list(state.get("steps", []))
         steps.append({
             "step": state.get("step_count", 0) + 1,
             "type": "action",
             "tool": route,
-            "args": {"query": state["query"]},
+            "args": {"query": query},
         })
-        logger.info(f"🔧 [route] intent={intent} → tool={route}")
+        logger.info(f"🔧 [route] intent={intent} → tool={route} (dispatch match={tool_from_dispatch})")
         return {"route": route, "steps": steps}
 
     def _node_tool_exec(self, state: AgentState) -> Dict[str, Any]:
-        """Action 续：执行工具。"""
+        """Action 续：通过 dispatch 执行工具（B37：七字段 schema 统一入口）。"""
         route = state["route"]
-        handler = getattr(self._tools, route, None)
-        if handler is None:
-            return {"tool_result": {"answer": None, "source": "tool_not_found"},
-                    "observation": f"工具未找到: {route}"}
-        tool_result = handler(query=state["query"])
+        # B37：dispatch.dispatch → SafeReturn（含权限拦截 + cost guard + 错误包装）
+        ret = dispatch.dispatch(route, {"query": state["query"]})
+        if not ret.ok:
+            # 工具不存在 / 权限拦截 / 执行异常 → 返回空结果，让 should_continue 判断
+            tool_result = {"answer": None, "source": ret.error_type or "dispatch_error"}
+        else:
+            tool_result = ret.result or {"answer": None, "source": "empty"}
         tools_used = list(state.get("tools_used", []))
         tools_used.append(route)
         return {"tool_result": tool_result, "tools_used": tools_used}
