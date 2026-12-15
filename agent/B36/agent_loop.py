@@ -16,10 +16,11 @@ B34 复用：database.KnowledgeDB + rag_fallback.RAGFallback 直接 import，不
 
 from __future__ import annotations
 
+import os
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Literal, Optional, Annotated
+from typing import Any, Dict, List, Optional
 
 from loguru import logger
 from typing_extensions import TypedDict
@@ -40,6 +41,9 @@ from agent.B37.tools import register_all_tools  # noqa: E402
 
 # B38/B39 新增：上下文裁剪 + 会话持久化
 from core.context_builder import ContextBuilder  # noqa: E402
+
+# B45 新增：Trace 埋点
+from core.trace_logger import TraceLogger  # noqa: E402
 
 
 # ===========================================================================
@@ -144,16 +148,21 @@ class CustomerAgentLoop:
       - max_steps 强制截断（默认 5 步）
     """
 
-    def __init__(self, checkpointer_db: str = ":memory:") -> None:
+    def __init__(self, checkpointer_db: str = ":memory:",
+                 trace_enabled: bool = False) -> None:
         """初始化 Agent Loop。
 
         Args:
             checkpointer_db: sqlite 路径（":memory:" = 降级内存，双模降级）
+            trace_enabled: 是否启用 JSONL trace（B45：默认关闭，按需开启）
         """
         # B37：注册 4 个工具 + 七字段 schema（dispatch 单例）
         register_all_tools()
         # B38：上下文裁剪器
         self._cb = ContextBuilder()
+        # B45：trace 开关 + 全局 trace_logger（invoke 时按 thread_id 创建实例）
+        self._trace_enabled = trace_enabled
+        self._tl: Optional[TraceLogger] = None
         # B39：SqliteSaver（with ... as 上下文管理器 → 拿到真实 saver）
         self._saver_ctx = SqliteSaver.from_conn_string(checkpointer_db)
         self._saver = self._saver_ctx.__enter__()
@@ -202,6 +211,8 @@ class CustomerAgentLoop:
             "content": f"我需要分析用户意图。query='{query[:50]}'，识别 intent='{intent}'",
         })
         logger.info(f"🤔 [intent_analyze] intent={intent} q='{query[:30]}'")
+        self._trace(step=state.get("step_count", 0) + 1, tool="intent_analyze",
+                    args={"query": query[:80]}, result={"intent": intent})
         return {"intent": intent, "steps": steps}
 
     def _node_route(self, state: AgentState) -> Dict[str, Any]:
@@ -223,6 +234,8 @@ class CustomerAgentLoop:
             "args": {"query": query},
         })
         logger.info(f"🔧 [route] intent={intent} → tool={route} (dispatch match={tool_from_dispatch})")
+        self._trace(step=state.get("step_count", 0) + 1, tool="route",
+                    args={"intent": intent}, result={"route": route})
         return {"route": route, "steps": steps}
 
     def _node_tool_exec(self, state: AgentState) -> Dict[str, Any]:
@@ -237,6 +250,13 @@ class CustomerAgentLoop:
             tool_result = ret.result or {"answer": None, "source": "empty"}
         tools_used = list(state.get("tools_used", []))
         tools_used.append(route)
+        self._trace(step=state.get("step_count", 0) + 1, tool=route,
+                    args={"query": state["query"][:80]},
+                    result=tool_result,
+                    latency_ms=getattr(ret, "latency_ms", 0),
+                    permission_tier="auto_read",
+                    error=ret.error if not ret.ok else None,
+                    failure_type=ret.failure_type.value if ret.failure_type else None)
         return {"tool_result": tool_result, "tools_used": tools_used}
 
     def _node_observation(self, state: AgentState) -> Dict[str, Any]:
@@ -255,6 +275,8 @@ class CustomerAgentLoop:
             "content": obs,
         })
         logger.info(f"👁️  [observation] {obs[:80]}")
+        self._trace(step=state.get("step_count", 0) + 1, tool="observation",
+                    args=None, result={"obs": obs[:100]})
         return {"observation": obs, "steps": steps,
                 "step_count": state.get("step_count", 0) + 1}
 
@@ -277,6 +299,8 @@ class CustomerAgentLoop:
 
         logger.info(f"🎯 [should_continue] should={should} converged={converged} "
                      f"steps={state.get('step_count', 0)}/{state.get('max_steps', 5)}")
+        self._trace(step=state.get("step_count", 0), tool="should_continue",
+                    args=None, result={"should": should, "converged": converged})
         return {"should_continue": should, "converged": converged}
 
     def _node_final(self, state: AgentState) -> Dict[str, Any]:
@@ -296,6 +320,8 @@ class CustomerAgentLoop:
         history = list(state.get("history", []))
         history.append({"role": "ai", "content": answer})
         logger.info(f"✅ [final] converged={converged} answer={answer[:60]}")
+        self._trace(step=state.get("step_count", 0), tool="final",
+                    args=None, result={"answer": answer[:100], "converged": converged})
         return {"answer": answer, "converged": converged, "steps": steps,
                 "history": history}
 
@@ -315,6 +341,13 @@ class CustomerAgentLoop:
         """
         # B39：LangGraph checkpoint config（thread_id → 会话隔离）
         config = {"configurable": {"thread_id": thread_id}}
+
+        # B45：每个 thread_id 一个 TraceLogger（独立 trace 文件）
+        if self._trace_enabled:
+            trace_dir = os.environ.get("TRACE_OUTPUT_DIR", str(ROOT / "outputs"))
+            self._tl = TraceLogger(thread_id=thread_id, output_dir=Path(trace_dir))
+        else:
+            self._tl = None
 
         # B39：从 checkpointer 读已有 history（thread_id 隔离）
         history_before = self._load_history(thread_id)
@@ -396,3 +429,20 @@ class CustomerAgentLoop:
                     for x in h] if h else []
         except Exception:
             return []
+
+    def _trace(self, *, step: int, tool: str, args=None, result=None,
+               latency_ms: float = 0, tokens: int = 0,
+               permission_tier: str = "auto_read", error=None,
+               failure_type=None) -> None:
+        """B45：一行写入 trace JSONL（trace_enabled=False 时跳过）。"""
+        if self._tl is None:
+            return
+        try:
+            self._tl.write(
+                step=step, tool=tool, args=args, result=result,
+                latency_ms=latency_ms, tokens=tokens,
+                permission_tier=permission_tier, error=error,
+                failure_type=failure_type,
+            )
+        except Exception as e:
+            logger.warning(f"[trace] write failed: {e}")
