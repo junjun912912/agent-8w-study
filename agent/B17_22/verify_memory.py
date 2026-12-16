@@ -1,10 +1,10 @@
 """
-week03/verify_memory.py — Task B20 LangGraph Thread 隔离 + 重启恢复 验收
+agent/B17_22/verify_memory.py — Task B20 LangGraph Thread 隔离 + 重启恢复 验收
 ========================================================================
 验收项（来自 03_task_backlog.md B20）：
   - [ ] 不同 thread 记忆隔离
   - [ ] 重启可恢复会话
-运行：uv run python week03/verify_memory.py
+运行：uv run python agent/B17_22/verify_memory.py
 """
 
 from __future__ import annotations
@@ -13,8 +13,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK03 = ROOT / "week03"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK03 = ROOT / "agent/B17_22"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -50,7 +50,7 @@ def _summary_exit() -> None:
 print("\n📄 [1] agent_memory.py 文件与结构")
 
 am_py = WEEK03 / "agent_memory.py"
-check("week03/agent_memory.py 存在", am_py.is_file(), "文件缺失")
+check("agent/B17_22/agent_memory.py 存在", am_py.is_file(), "文件缺失")
 
 if not am_py.exists():
     _summary_exit()
@@ -178,7 +178,7 @@ print("\n▶️  [5] CLI 入口可执行")
 
 try:
     proc = subprocess.run(
-        ["uv", "run", "python", "week03/agent_memory.py",
+        ["uv", "run", "python", "agent/B17_22/agent_memory.py",
          "--thread-id", "demo_thread", "--message", "我叫李四"],
         capture_output=True, text=True, cwd=str(ROOT), timeout=20,
     )

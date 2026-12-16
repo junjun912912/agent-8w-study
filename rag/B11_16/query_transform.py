@@ -1,5 +1,5 @@
 """
-week02/query_transform.py — Task B11 HyDE + MultiQuery 查询改写
+rag/B11_16/query_transform.py — Task B11 HyDE + MultiQuery 查询改写
 =================================================================
 功能：
     - hyde_transform(query)         → HyDE 假设文档（str）
@@ -17,7 +17,7 @@ week02/query_transform.py — Task B11 HyDE + MultiQuery 查询改写
     - 两个函数都接受 query 字符串 → 返回适合后续检索的变换结果
     - multi_query_transform 返回的 list **包含原始 query**（backlog 验收项）
 
-运行：uv run python week02/query_transform.py --query "what is RAG"
+运行：uv run python rag/B11_16/query_transform.py --query "what is RAG"
 """
 
 from __future__ import annotations

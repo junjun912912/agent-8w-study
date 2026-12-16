@@ -1,5 +1,5 @@
 """
-week01/verify_vector.py — Task B7 Chroma + Embedding 入库 & 检索 验收
+rag/B1_10/verify_vector.py — Task B7 Chroma + Embedding 入库 & 检索 验收
 ====================================================================
 验收项：
   1. vector_store.py 存在且能被 import
@@ -7,7 +7,7 @@ week01/verify_vector.py — Task B7 Chroma + Embedding 入库 & 检索 验收
   3. 构建 Chroma 持久目录 + 入库
   4. 相似检索返回 ≥ 3 条 chunk
   5. 返回结果有 content + distance 字段
-运行：uv run python week01/verify_vector.py
+运行：uv run python rag/B1_10/verify_vector.py
 """
 
 from __future__ import annotations
@@ -17,8 +17,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK01 = ROOT / "week01"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK01 = ROOT / "rag/B1_10"
 CHROMA_DIR = ROOT / "chroma_data"
 PASS_COUNT = 0
 FAIL_COUNT = 0
@@ -69,7 +69,7 @@ check("demo.pdf 存在", demo_pdf.exists(), "请先跑 verify_load.py 生成 dem
 print("\n📄 [1] vector_store.py 文件与结构")
 
 vs_py = WEEK01 / "vector_store.py"
-check("week01/vector_store.py 存在", vs_py.is_file(), "文件缺失")
+check("rag/B1_10/vector_store.py 存在", vs_py.is_file(), "文件缺失")
 
 if not vs_py.exists():
     _summary_exit()
@@ -223,7 +223,7 @@ print("\n▶️  [6] CLI 入口（__main__）可执行")
 
 try:
     proc = subprocess.run(
-        ["uv", "run", "python", "week01/vector_store.py",
+        ["uv", "run", "python", "rag/B1_10/vector_store.py",
          str(demo_pdf), "--top-k", "3"],
         capture_output=True, text=True, cwd=str(ROOT), timeout=120,
     )

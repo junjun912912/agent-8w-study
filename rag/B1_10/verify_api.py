@@ -1,11 +1,11 @@
 """
-week01/verify_api.py — Task B9 FastAPI RAG 接口 验收脚本
+rag/B1_10/verify_api.py — Task B9 FastAPI RAG 接口 验收脚本
 =========================================================
 验收项（来自 03_task_backlog.md B9）：
   1. rag_api.py 存在且能 import，暴露 FastAPI app 实例
   2. POST /api/ask 正常响应 RAG 答案（JSON 含 answer / grounded / sources）
   3. /docs Swagger UI 可调试（包含 /api/ask 端点定义）
-运行：uv run python week01/verify_api.py
+运行：uv run python rag/B1_10/verify_api.py
 """
 
 from __future__ import annotations
@@ -16,8 +16,8 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK01 = ROOT / "week01"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK01 = ROOT / "rag/B1_10"
 PORT = 8767  # 专用端口，避免与 B4 的 8765 冲突
 PASS_COUNT = 0
 FAIL_COUNT = 0
@@ -81,7 +81,7 @@ check("demo.pdf 存在", demo_pdf.exists())
 print("\n📄 [1] rag_api.py 文件与结构")
 
 api_py = WEEK01 / "rag_api.py"
-check("week01/rag_api.py 存在", api_py.is_file(), "文件缺失")
+check("rag/B1_10/rag_api.py 存在", api_py.is_file(), "文件缺失")
 
 if not api_py.exists():
     _summary_exit()

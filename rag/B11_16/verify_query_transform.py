@@ -1,5 +1,5 @@
 """
-week02/verify_query_transform.py — Task B11 HyDE + MultiQuery 验收
+rag/B11_16/verify_query_transform.py — Task B11 HyDE + MultiQuery 验收
 =====================================================================
 验收项（来自 03_task_backlog.md B11）：
   1. query_transform.py 存在且能 import
@@ -7,7 +7,7 @@ week02/verify_query_transform.py — Task B11 HyDE + MultiQuery 验收
   3. 暴露 multi_query_transform(query) → 返回 list[str]（多条改写 query）
   4. 输出包含原始 query + 改写后的多条 query
   5. 无硬编码密钥；函数有 docstring
-运行：uv run python week02/verify_query_transform.py
+运行：uv run python rag/B11_16/verify_query_transform.py
 """
 
 from __future__ import annotations
@@ -17,8 +17,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK02 = ROOT / "week02"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK02 = ROOT / "rag/B11_16"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -54,7 +54,7 @@ def _summary_exit() -> None:
 print("\n📄 [1] query_transform.py 文件与结构")
 
 qt_py = WEEK02 / "query_transform.py"
-check("week02/query_transform.py 存在", qt_py.is_file(), "文件缺失")
+check("rag/B11_16/query_transform.py 存在", qt_py.is_file(), "文件缺失")
 
 if not qt_py.exists():
     _summary_exit()
@@ -175,7 +175,7 @@ print("\n▶️  [5] CLI 入口（__main__）可执行")
 
 try:
     proc = subprocess.run(
-        ["uv", "run", "python", "week02/query_transform.py",
+        ["uv", "run", "python", "rag/B11_16/query_transform.py",
          "--query", "what is RAG retrieval augmented generation"],
         capture_output=True, text=True, cwd=str(ROOT), timeout=15,
     )

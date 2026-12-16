@@ -19,7 +19,7 @@ AutoGen 3 角色开发小组：研究员 / 程序员 / 测试员 协作产出代
     User Proxy → 验收通过 / 打回修改
 
 运行：
-    uv run python week06/autogen_dev_team.py
+    uv run python agent/B31_33/autogen_dev_team.py
 """
 
 from __future__ import annotations

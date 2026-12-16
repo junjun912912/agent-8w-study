@@ -1,5 +1,5 @@
 """
-week05/trace_demo.py — Task B27 LangSmith 链路埋点
+observability/B27_30/trace_demo.py — Task B27 LangSmith 链路埋点
 =====================================================
 核心验收：LangSmith 后台可看到完整 trace 链路
 
@@ -18,10 +18,10 @@ week05/trace_demo.py — Task B27 LangSmith 链路埋点
 
 运行：
     # 在线模式（需要 LANGSMITH_API_KEY 在 .env.local）
-    uv run python week05/trace_demo.py --query "retrieval augmented generation 是什么？"
+    uv run python observability/B27_30/trace_demo.py --query "retrieval augmented generation 是什么？"
 
     # 离线模式（没 Key 也能跑，trace 存本地）
-    uv run python week05/trace_demo.py --query "..." --offline
+    uv run python observability/B27_30/trace_demo.py --query "..." --offline
 """
 
 from __future__ import annotations
@@ -168,7 +168,7 @@ class TraceRecorder:
             name="trace_demo.full_pipeline",
             run_type="chain",
             inputs={"question": question},
-            extra={"source": "week05/trace_demo.py", "version": "0.1.0"},
+            extra={"source": "observability/B27_30/trace_demo.py", "version": "0.1.0"},
         )
 
     def end_root(self, run_id: Optional[str], final_answer: str,

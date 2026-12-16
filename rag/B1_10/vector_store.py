@@ -1,5 +1,5 @@
 """
-week01/vector_store.py — Task B7 Chroma + Embedding 入库 & 检索
+rag/B1_10/vector_store.py — Task B7 Chroma + Embedding 入库 & 检索
 ==============================================================
 功能：
     - build_vector_store(chunks, chroma_path) → Chroma Collection
@@ -10,10 +10,10 @@ week01/vector_store.py — Task B7 Chroma + Embedding 入库 & 检索
     - Chroma 持久化用 PersistentClient（本地目录，关闭后保留数据）
     - 默认嵌入用本地 FastHashEmbeddingFunction（char n-gram + 归一化），
       完全本地计算、无外部模型下载依赖，适合验证 Chroma 链路闭环；
-      后续 week01/rag_core.py 会切到真实 LLM embedding（走 .env.local）
+      后续 rag/B1_10/rag_core.py 会切到真实 LLM embedding（走 .env.local）
     - 所有 chroma_data / .sqlite 持久目录均在 .gitignore 中（不提交）
 
-运行：uv run python week01/vector_store.py week01/demo.pdf --top-k 3
+运行：uv run python rag/B1_10/vector_store.py rag/B1_10/demo.pdf --top-k 3
 """
 
 from __future__ import annotations
@@ -297,7 +297,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Chroma Vector Store Demo")
     parser.add_argument("pdf_path", nargs="?", default=str(ROOT / "week01" / "demo.pdf"),
-                        help="PDF 文件路径（默认 week01/demo.pdf）")
+                        help="PDF 文件路径（默认 rag/B1_10/demo.pdf）")
     parser.add_argument("--top-k", type=int, default=3, help="检索返回条数（默认 3）")
     parser.add_argument("--embedding", choices=["default", "st", "chroma-ef"], default="default",
                         help="embedding 类型：default（FastHash 本地）/ st / chroma-ef")

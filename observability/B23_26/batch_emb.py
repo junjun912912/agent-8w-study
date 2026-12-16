@@ -1,5 +1,5 @@
 """
-week04/batch_emb.py — Task B26 批量 Embedding + Locust 压测
+observability/B23_26/batch_emb.py — Task B26 批量 Embedding + Locust 压测
 ============================================================
 核心能力（backlog 验收项）：
     ✅ 批量 embedding < 逐条 embedding 耗时（向量化收益）
@@ -14,11 +14,11 @@ embedding 复用 Week01 FastHash 思路，但用 NumPy 向量化加速：
 
 运行：
     # 批量 vs 逐条 benchmark
-    uv run python week04/batch_emb.py --benchmark
+    uv run python observability/B23_26/batch_emb.py --benchmark
 
     # Locust 压测 Week04 async_rag_api（先启动服务器）
-    uv run python week04/async_rag_api.py --port 8010 &
-    uv run locust -f week04/batch_emb.py --headless -u 10 -r 2 --host http://localhost:8010
+    uv run python observability/B23_26/async_rag_api.py --port 8010 &
+    uv run locust -f observability/B23_26/batch_emb.py --headless -u 10 -r 2 --host http://localhost:8010
 """
 
 from __future__ import annotations

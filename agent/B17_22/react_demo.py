@@ -1,5 +1,5 @@
 """
-week03/react_demo.py — Task B17 ReAct 基础 Agent + 自定义工具
+agent/B17_22/react_demo.py — Task B17 ReAct 基础 Agent + 自定义工具
 ================================================================
 功能：
     - 4 个自定义工具（时间 / 计算器 / 天气 mock / 搜索 mock）
@@ -8,13 +8,13 @@ week03/react_demo.py — Task B17 ReAct 基础 Agent + 自定义工具
     - 返回 dict：{answer, steps, tools_used}
 
 设计说明：
-    - 复用 B5 week01/agent_demo.py 的 ReAct 框架
+    - 复用 B5 rag/B1_10/agent_demo.py 的 ReAct 框架
     - 但升级：更多工具 + preset Thought 模式匹配 + 完整链路
     - B17 验收项：
         1. 自动调用工具 ✅（按工具触发条件自动选择）
         2. 完整 Thought 链路 ✅（CLI 打印 Thought→Action→Observation）
 
-运行：uv run python week03/react_demo.py --query "计算 15 * 7 + 23"
+运行：uv run python agent/B17_22/react_demo.py --query "计算 15 * 7 + 23"
 """
 
 from __future__ import annotations

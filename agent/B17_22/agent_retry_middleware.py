@@ -1,5 +1,5 @@
 """
-week03/agent_retry_middleware.py — Task B21 工具异常重试 + 致命错误友好返回
+agent/B17_22/agent_retry_middleware.py — Task B21 工具异常重试 + 致命错误友好返回
 ============================================================================
 核心能力（backlog 双验收项）：
     1. ✅ 可重试错误自动重试（网络超时/5xx/连接断）
@@ -15,7 +15,7 @@ week03/agent_retry_middleware.py — Task B21 工具异常重试 + 致命错误�
 设计说明：
     - 参考 Tenacity 库的经典分类策略，但保持纯 Python 零依赖
     - 致命错误不重试，直接返回友好字典（不抛异常，不崩溃）
-运行：uv run python week03/agent_retry_middleware.py
+运行：uv run python agent/B17_22/agent_retry_middleware.py
 """
 
 from __future__ import annotations

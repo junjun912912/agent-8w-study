@@ -1,5 +1,5 @@
 """
-week01/verify_rag_core.py — Task B8 RAG 核心链路 验收脚本
+rag/B1_10/verify_rag_core.py — Task B8 RAG 核心链路 验收脚本
 ==========================================================
 验收项（来自 03_task_backlog.md B8）：
   1. rag_core.py 存在且能 import，暴露 RAGCore 类或 ask() 函数
@@ -7,7 +7,7 @@ week01/verify_rag_core.py — Task B8 RAG 核心链路 验收脚本
   3. 文档外问题 → 拒绝编造（说"不知道"/"未在文档中"/"无法回答"）
   4. ask 返回 sources 字段（list[str] / list[dict]）
   5. 无硬编码密钥；函数有 docstring
-运行：uv run python week01/verify_rag_core.py
+运行：uv run python rag/B1_10/verify_rag_core.py
 """
 
 from __future__ import annotations
@@ -17,8 +17,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK01 = ROOT / "week01"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK01 = ROOT / "rag/B1_10"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -67,7 +67,7 @@ check("demo.pdf 存在", demo_pdf.exists())
 print("\n📄 [1] rag_core.py 文件与结构")
 
 rc_py = WEEK01 / "rag_core.py"
-check("week01/rag_core.py 存在", rc_py.is_file(), "文件缺失")
+check("rag/B1_10/rag_core.py 存在", rc_py.is_file(), "文件缺失")
 
 if not rc_py.exists():
     _summary_exit()
@@ -233,7 +233,7 @@ print("\n▶️  [5] CLI 入口（__main__）可执行")
 
 try:
     proc = subprocess.run(
-        ["uv", "run", "python", "week01/rag_core.py",
+        ["uv", "run", "python", "rag/B1_10/rag_core.py",
          "--pdf", str(demo_pdf), "--question", "what is RAG"],
         capture_output=True, text=True, cwd=str(ROOT), timeout=60,
     )

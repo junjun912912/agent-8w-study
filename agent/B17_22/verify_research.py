@@ -1,10 +1,10 @@
 """
-week03/verify_research.py — Task B22 Research Agent 验收
+agent/B17_22/verify_research.py — Task B22 Research Agent 验收
 =========================================================
 验收项（来自 03_task_backlog.md B22）：
   - [ ] 知识库问题走向量检索
   - [ ] 外部问题调用搜索工具
-运行：uv run python week03/verify_research.py
+运行：uv run python agent/B17_22/verify_research.py
 """
 
 from __future__ import annotations
@@ -14,9 +14,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK03 = ROOT / "week03"
-WEEK01 = ROOT / "week01"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK03 = ROOT / "agent/B17_22"
+WEEK01 = ROOT / "rag/B1_10"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -52,7 +52,7 @@ def _summary_exit() -> None:
 print("\n📂 [0] 前置条件")
 
 demo_pdf = WEEK01 / "demo.pdf"
-check("week01/demo.pdf 存在（RAG 知识库）", demo_pdf.exists(), "demo.pdf 缺失")
+check("rag/B1_10/demo.pdf 存在（RAG 知识库）", demo_pdf.exists(), "demo.pdf 缺失")
 
 import os, shutil
 chroma_dir = ROOT / "chroma_data"
@@ -65,7 +65,7 @@ check("chroma_data 目录存在", chroma_dir.exists(), "chroma_data 目录缺失
 print("\n📄 [1] research_agent.py 文件与结构")
 
 ra_py = WEEK03 / "research_agent.py"
-check("week03/research_agent.py 存在", ra_py.is_file(), "文件缺失")
+check("agent/B17_22/research_agent.py 存在", ra_py.is_file(), "文件缺失")
 
 if not ra_py.exists():
     _summary_exit()
@@ -197,7 +197,7 @@ print("\n▶️  [6] CLI 入口可执行")
 
 try:
     proc = subprocess.run(
-        ["uv", "run", "python", "week03/research_agent.py",
+        ["uv", "run", "python", "agent/B17_22/research_agent.py",
          "--query", "retrieval augmented generation 是什么？"],
         capture_output=True, text=True, cwd=str(ROOT), timeout=15,
     )

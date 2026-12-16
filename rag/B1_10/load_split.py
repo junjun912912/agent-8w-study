@@ -1,5 +1,5 @@
 """
-week01/load_split.py — Task B6 PDF 加载 + 递归文本切分
+rag/B1_10/load_split.py — Task B6 PDF 加载 + 递归文本切分
 ======================================================
 功能：
     - load_pdf(pdf_path)       → 逐页读取 PDF，返回 list[str]
@@ -11,7 +11,7 @@ week01/load_split.py — Task B6 PDF 加载 + 递归文本切分
     - overlap 确保相邻 chunk 在边界处有语义连续性
     - 返回 list[str]，不带额外元数据（week02+ 再引入 Document 类）
 
-运行：uv run python week01/load_split.py week01/demo.pdf
+运行：uv run python rag/B1_10/load_split.py rag/B1_10/demo.pdf
 """
 
 from __future__ import annotations
@@ -209,8 +209,8 @@ def main(pdf_path: str) -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("用法: uv run python week01/load_split.py <pdf_path>")
-        print("示例: uv run python week01/load_split.py week01/demo.pdf")
+        print("用法: uv run python rag/B1_10/load_split.py <pdf_path>")
+        print("示例: uv run python rag/B1_10/load_split.py rag/B1_10/demo.pdf")
         sys.exit(1)
 
     main(sys.argv[1])

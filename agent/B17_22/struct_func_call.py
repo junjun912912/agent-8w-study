@@ -1,5 +1,5 @@
 """
-week03/struct_func_call.py — Task B19 Pydantic 结构化 FunctionCall 输出
+agent/B17_22/struct_func_call.py — Task B19 Pydantic 结构化 FunctionCall 输出
 ========================================================================
 功能：
     - FunctionCall / ToolCall / AgentResponse 三个 Pydantic Schema
@@ -12,7 +12,7 @@ week03/struct_func_call.py — Task B19 Pydantic 结构化 FunctionCall 输出
     - LangChain v1 / OpenAI Function Call 都是 JSON Schema 驱动
     - 本模块演示：LLM 输出 JSON → Pydantic model_validate_json 解析
     - 无真实 API Key，Fake LLM 预设稳定 JSON 输出
-运行：uv run python week03/struct_func_call.py --query "计算 15 * 7 + 23"
+运行：uv run python agent/B17_22/struct_func_call.py --query "计算 15 * 7 + 23"
 """
 
 from __future__ import annotations

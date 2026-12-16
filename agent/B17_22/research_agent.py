@@ -1,5 +1,5 @@
 """
-week03/research_agent.py — Task B22 Research Agent：RAG 知识库 + 搜索工具 路由
+agent/B17_22/research_agent.py — Task B22 Research Agent：RAG 知识库 + 搜索工具 路由
 ===================================================================================
 核心能力（backlog 双验收项）：
     1. ✅ 知识库问题 → Chroma 向量检索（week01 demo.pdf）
@@ -25,7 +25,7 @@ week03/research_agent.py — Task B22 Research Agent：RAG 知识库 + 搜索工
     - 复用 week01.vector_store（Chroma + FastHashEmbedding）
     - 复用 week01.load_split（PDF 加载 + 切分）
     - FakeSearchTool 用关键词匹配返回预设结果（零依赖）
-运行：uv run python week03/research_agent.py --query "retrieval augmented generation 是什么？"
+运行：uv run python agent/B17_22/research_agent.py --query "retrieval augmented generation 是什么？"
 """
 
 from __future__ import annotations

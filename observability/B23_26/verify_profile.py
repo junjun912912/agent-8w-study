@@ -1,5 +1,5 @@
 """
-week04/verify_profile.py — Task B23 py-spy 性能采样 验收
+observability/B23_26/verify_profile.py — Task B23 py-spy 性能采样 验收
 ==========================================================
 验收项（来自 03_task_backlog.md B23）：
   - [ ] 可录制火焰图
@@ -7,7 +7,7 @@ week04/verify_profile.py — Task B23 py-spy 性能采样 验收
 
 macOS 限制：py-spy record 需要 root → 自动降级 cProfile。
 Linux / Docker 环境 py-spy 原生支持。
-运行：uv run python week04/verify_profile.py
+运行：uv run python observability/B23_26/verify_profile.py
 """
 
 from __future__ import annotations
@@ -21,8 +21,8 @@ import sys
 from pathlib import Path
 from time import sleep
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK04 = ROOT / "week04"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK04 = ROOT / "observability/B23_26"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -96,7 +96,7 @@ def _has_pyspy_root() -> bool:
 print("\n📄 [1] profile_demo.py 文件与结构")
 
 pd_py = WEEK04 / "profile_demo.py"
-check("week04/profile_demo.py 存在", pd_py.is_file(), "文件缺失")
+check("observability/B23_26/profile_demo.py 存在", pd_py.is_file(), "文件缺失")
 
 if not pd_py.exists():
     _summary_exit()

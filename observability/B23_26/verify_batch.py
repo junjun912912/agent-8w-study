@@ -1,10 +1,10 @@
 """
-week04/verify_batch.py — Task B26 批量 Embedding + Locust 压测 验收
+observability/B23_26/verify_batch.py — Task B26 批量 Embedding + Locust 压测 验收
 ===================================================================
 验收项（来自 03_task_backlog.md B26）：
   - [ ] 批量 embedding < 逐条 embedding（向量化收益）
   - [ ] locust 压测可启动（CLI exit=0）
-运行：uv run python week04/verify_batch.py
+运行：uv run python observability/B23_26/verify_batch.py
 """
 
 from __future__ import annotations
@@ -15,8 +15,8 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK04 = ROOT / "week04"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK04 = ROOT / "observability/B23_26"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -61,7 +61,7 @@ def _summary_exit() -> None:
 print("\n📄 [1] batch_emb.py 文件与结构")
 
 be_py = WEEK04 / "batch_emb.py"
-check("week04/batch_emb.py 存在", be_py.is_file(), "文件缺失")
+check("observability/B23_26/batch_emb.py 存在", be_py.is_file(), "文件缺失")
 
 if not be_py.exists():
     _summary_exit()

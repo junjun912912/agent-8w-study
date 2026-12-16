@@ -1,5 +1,5 @@
 """
-week01/agent_demo.py — Task B5 LangChain v1 简单时间工具 Agent
+rag/B1_10/agent_demo.py — Task B5 LangChain v1 简单时间工具 Agent
 ==============================================================
 功能：
     - 手写最小 ReAct 循环（Thought → Action → Observation）
@@ -14,7 +14,7 @@ week01/agent_demo.py — Task B5 LangChain v1 简单时间工具 Agent
     这反而能让学习者看到 Thought/Action/Observation 每一步的完整逻辑。
     生产环境应使用 langgraph.prebuilt.create_react_agent / langchain.agents.create_agent。
 
-运行：uv run python week01/agent_demo.py
+运行：uv run python rag/B1_10/agent_demo.py
 """
 
 from __future__ import annotations

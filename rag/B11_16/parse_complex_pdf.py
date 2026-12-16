@@ -1,5 +1,5 @@
 """
-week02/parse_complex_pdf.py — Task B15 复杂 PDF 解析（含表格）
+rag/B11_16/parse_complex_pdf.py — Task B15 复杂 PDF 解析（含表格）
 ================================================================
 功能：
     - parse_pdf(pdf_path) → list[Block]
@@ -16,7 +16,7 @@ week02/parse_complex_pdf.py — Task B15 复杂 PDF 解析（含表格）
         3. 单元格内文本用 get_text("text", clip=rect) 提取
         4. 输出标准表格结构
 
-运行：uv run python week02/parse_complex_pdf.py --pdf week02/demo_complex.pdf
+运行：uv run python rag/B11_16/parse_complex_pdf.py --pdf rag/B11_16/demo_complex.pdf
 """
 
 from __future__ import annotations

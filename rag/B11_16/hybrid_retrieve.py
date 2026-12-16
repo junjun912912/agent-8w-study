@@ -1,9 +1,9 @@
 """
-week02/hybrid_retrieve.py — Task B12 BM25+向量融合 + cross-encoder rerank
+rag/B11_16/hybrid_retrieve.py — Task B12 BM25+向量融合 + cross-encoder rerank
 ===========================================================================
 功能：
     - BM25Search          — Okapi BM25 纯 Python 稀疏检索
-    - vector_search      — Chroma 向量检索（复用 week01/vector_store）
+    - vector_search      — Chroma 向量检索（复用 rag/B1_10/vector_store）
     - rrf_fuse           — Reciprocal Rank Fusion 融合两路
     - cross_encoder_rerank — 极简 cross-encoder rerank（token overlap + IDF 加权 + 稳定扰动）
     - hybrid_search      — 一站式入口（BM25 + 向量 → RRF → 可选 rerank）
@@ -18,7 +18,7 @@ week02/hybrid_retrieve.py — Task B12 BM25+向量融合 + cross-encoder rerank
     - week01.vector_store  — build_vector_store + query（已交付）
     - 无额外 pip 依赖（纯 Python 实现 BM25 + rerank）
 
-运行：uv run python week02/hybrid_retrieve.py --pdf week01/demo.pdf --query "what is RAG"
+运行：uv run python rag/B11_16/hybrid_retrieve.py --pdf rag/B1_10/demo.pdf --query "what is RAG"
 """
 
 from __future__ import annotations
@@ -325,7 +325,7 @@ def hybrid_search(
 
     Args:
         chunks:     文本 chunk 列表（递归切分结果）
-        collection: Chroma 向量库（week01/vector_store.build_vector_store 返回）
+        collection: Chroma 向量库（rag/B1_10/vector_store.build_vector_store 返回）
         query:      用户自然语言问题
         top_k:      最终返回条数
         rerank:     是否启用 cross-encoder rerank（False 则只 RRF 融合）
@@ -418,7 +418,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Hybrid Retrieve Demo")
     parser.add_argument("--pdf", default=str(ROOT / "week01" / "demo.pdf"),
-                        help="PDF 路径（默认 week01/demo.pdf）")
+                        help="PDF 路径（默认 rag/B1_10/demo.pdf）")
     parser.add_argument("--query", default="what is retrieval augmented generation",
                         help="用户 query")
     parser.add_argument("--top-k", type=int, default=4, help="返回条数（默认 4）")

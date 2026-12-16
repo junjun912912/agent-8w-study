@@ -1,5 +1,5 @@
 """
-week01/rag_api.py — Task B9 FastAPI 封装 RAG 接口
+rag/B1_10/rag_api.py — Task B9 FastAPI 封装 RAG 接口
 ==================================================
 功能：
     - POST /api/ask  — 接收 question，返回 RAG 结构化回答
@@ -90,7 +90,7 @@ def _get_rag_core(pdf_path: str | None = None):
     后续所有请求复用同一个 instance。
 
     Args:
-        pdf_path: PDF 路径；None 则用 week01/demo.pdf
+        pdf_path: PDF 路径；None 则用 rag/B1_10/demo.pdf
 
     Returns:
         RAGCore 实例；初始化失败则抛 HTTPException(503)

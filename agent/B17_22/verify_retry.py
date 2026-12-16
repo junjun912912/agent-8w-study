@@ -1,10 +1,10 @@
 """
-week03/verify_retry.py — Task B21 工具异常重试 + 致命错误友好返回 验收
+agent/B17_22/verify_retry.py — Task B21 工具异常重试 + 致命错误友好返回 验收
 =====================================================================
 验收项（来自 03_task_backlog.md B21）：
   - [ ] 可重试错误自动重试
   - [ ] 致命错误友好返回
-运行：uv run python week03/verify_retry.py
+运行：uv run python agent/B17_22/verify_retry.py
 """
 
 from __future__ import annotations
@@ -14,8 +14,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK03 = ROOT / "week03"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK03 = ROOT / "agent/B17_22"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -51,7 +51,7 @@ def _summary_exit() -> None:
 print("\n📄 [1] agent_retry_middleware.py 文件与结构")
 
 arm_py = WEEK03 / "agent_retry_middleware.py"
-check("week03/agent_retry_middleware.py 存在", arm_py.is_file(), "文件缺失")
+check("agent/B17_22/agent_retry_middleware.py 存在", arm_py.is_file(), "文件缺失")
 
 if not arm_py.exists():
     _summary_exit()
@@ -196,7 +196,7 @@ print("\n▶️  [5] CLI 入口可执行")
 
 try:
     proc = subprocess.run(
-        ["uv", "run", "python", "week03/agent_retry_middleware.py"],
+        ["uv", "run", "python", "agent/B17_22/agent_retry_middleware.py"],
         capture_output=True, text=True, cwd=str(ROOT), timeout=15,
     )
     combined = proc.stdout + proc.stderr

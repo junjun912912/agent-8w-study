@@ -1,9 +1,9 @@
 """
-week05/verify_trace.py — Task B27 LangSmith 链路埋点 验收
+observability/B27_30/verify_trace.py — Task B27 LangSmith 链路埋点 验收
 ==========================================================
 验收项（来自 03_task_backlog.md B27）：
   - [ ] LangSmith 后台可看到完整 trace 链路（无真实 Key → 离线 JSON trace 等价验收）
-运行：uv run python week05/verify_trace.py
+运行：uv run python observability/B27_30/verify_trace.py
 """
 
 from __future__ import annotations
@@ -14,8 +14,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK05 = ROOT / "week05"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK05 = ROOT / "observability/B27_30"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -60,7 +60,7 @@ def _summary_exit() -> None:
 print("\n📄 [1] trace_demo.py 文件与结构")
 
 td_py = WEEK05 / "trace_demo.py"
-check("week05/trace_demo.py 存在", td_py.is_file(), "文件缺失")
+check("observability/B27_30/trace_demo.py 存在", td_py.is_file(), "文件缺失")
 
 if not td_py.exists():
     _summary_exit()

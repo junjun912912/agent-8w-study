@@ -15,8 +15,8 @@ CrewAI 任务流：旅行规划 Crew
         - Crew 的 tasks 数量正确
 
 运行：
-    uv run python week06/crewai_travel_crew.py --dry-run   # 默认（不调 LLM）
-    uv run python week06/crewai_travel_crew.py             # 真实 LLM（需 API key）
+    uv run python agent/B31_33/crewai_travel_crew.py --dry-run   # 默认（不调 LLM）
+    uv run python agent/B31_33/crewai_travel_crew.py             # 真实 LLM（需 API key）
 """
 
 from __future__ import annotations

@@ -1,5 +1,5 @@
 """
-week01/rag_core.py — Task B8 RAG 核心链路（检索 → prompt → 生成）
+rag/B1_10/rag_core.py — Task B8 RAG 核心链路（检索 → prompt → 生成）
 =================================================================
 功能：
     - RAGCore 类：封装 load_split + vector_store + fake_llm 完整链路
@@ -17,7 +17,7 @@ week01/rag_core.py — Task B8 RAG 核心链路（检索 → prompt → 生成�
     - Prompt 组装遵循 RAGAs 标准：system + context + question 三段式
     - ask() 返回结构化 dict，方便 verify 脚本断言
 
-运行：uv run python week01/rag_core.py --pdf week01/demo.pdf --question "what is RAG"
+运行：uv run python rag/B1_10/rag_core.py --pdf rag/B1_10/demo.pdf --question "what is RAG"
 """
 
 from __future__ import annotations
@@ -302,7 +302,7 @@ def run_demo(pdf_path: str, question: str) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="RAG Core Demo")
     parser.add_argument("--pdf", default=str(Path(__file__).resolve().parent / "demo.pdf"),
-                        help="PDF 路径（默认 week01/demo.pdf）")
+                        help="PDF 路径（默认 rag/B1_10/demo.pdf）")
     parser.add_argument("--question", default="what is retrieval augmented generation RAG",
                         help="用户问题")
     args = parser.parse_args()

@@ -79,10 +79,10 @@ else:
 # ===================================================================
 # 1. Dockerfile 静态校验
 # ===================================================================
-print("\n📦 [1] week01/Dockerfile 结构")
+print("\n📦 [1] rag/B1_10/Dockerfile 结构")
 
-df = ROOT / "week01" / "Dockerfile"
-check("week01/Dockerfile 存在", df.is_file(), "文件缺失")
+df = ROOT / "rag/B1_10" / "Dockerfile"
+check("rag/B1_10/Dockerfile 存在", df.is_file(), "文件缺失")
 
 if df.exists():
     txt = df.read_text()
@@ -163,8 +163,8 @@ if cy.exists():
         svc = services.get("rag-api", {})
         check("rag-api.build.context 指向项目根", svc.get("build", {}).get("context") == ".",
               f"build.context={svc.get('build', {}).get('context')}")
-        check("rag-api.build.dockerfile 指向 week01/Dockerfile",
-              svc.get("build", {}).get("dockerfile") == "week01/Dockerfile",
+        check("rag-api.build.dockerfile 指向 rag/B1_10/Dockerfile",
+              svc.get("build", {}).get("dockerfile") == "rag/B1_10/Dockerfile",
               f"build.dockerfile={svc.get('build', {}).get('dockerfile')}")
 
     # 端口用 ${VAR} 环境变量（不写死）

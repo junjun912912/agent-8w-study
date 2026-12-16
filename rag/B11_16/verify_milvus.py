@@ -1,11 +1,11 @@
 """
-week02/verify_milvus.py — Task B14 Milvus CRUD 验收脚本
+rag/B11_16/verify_milvus.py — Task B14 Milvus CRUD 验收脚本
 =========================================================
 两层验收：
   1. 静态（必过）：milvus_demo.py 结构 + milvus-compose.yml 合法性
   2. 动态（条件）：Milvus 服务可用 → 真跑 CRUD（创建→插入→检索→删除）
                   Milvus 不可用 → 降级 Chroma 模拟对比（确保 CRUD 逻辑正确）
-运行：uv run python week02/verify_milvus.py
+运行：uv run python rag/B11_16/verify_milvus.py
 """
 
 from __future__ import annotations
@@ -17,9 +17,9 @@ import time
 import uuid
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK01 = ROOT / "week01"
-WEEK02 = ROOT / "week02"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK01 = ROOT / "rag/B1_10"
+WEEK02 = ROOT / "rag/B11_16"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 SKIP_COUNT = 0
@@ -96,7 +96,7 @@ if not _milvus_ok:
 print("\n📄 [1] milvus_demo.py 文件与结构")
 
 md_py = WEEK02 / "milvus_demo.py"
-check("week02/milvus_demo.py 存在", md_py.is_file(), "文件缺失")
+check("rag/B11_16/milvus_demo.py 存在", md_py.is_file(), "文件缺失")
 
 if not md_py.exists():
     _summary_exit()
@@ -293,7 +293,7 @@ print("\n▶️  [5] CLI 入口可执行")
 
 try:
     proc = subprocess.run(
-        ["uv", "run", "python", "week02/milvus_demo.py", "--query", "what is RAG"],
+        ["uv", "run", "python", "rag/B11_16/milvus_demo.py", "--query", "what is RAG"],
         capture_output=True, text=True, cwd=str(ROOT), timeout=15,
     )
     combined = proc.stdout + proc.stderr

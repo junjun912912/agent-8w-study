@@ -1,9 +1,9 @@
 """
-week03/verify_sql.py — Task B18 SQLite NL→SQL Agent 验收
+agent/B17_22/verify_sql.py — Task B18 SQLite NL→SQL Agent 验收
 =========================================================
 验收项（来自 03_task_backlog.md B18）：
   - [ ] 自然语言查询返回数据库结果
-运行：uv run python week03/verify_sql.py
+运行：uv run python agent/B17_22/verify_sql.py
 """
 
 from __future__ import annotations
@@ -13,8 +13,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK03 = ROOT / "week03"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK03 = ROOT / "agent/B17_22"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -63,7 +63,7 @@ check("test.db 存在", test_db.exists(), "文件缺失")
 print("\n📄 [1] sql_agent.py 文件与结构")
 
 sa_py = WEEK03 / "sql_agent.py"
-check("week03/sql_agent.py 存在", sa_py.is_file(), "文件缺失")
+check("agent/B17_22/sql_agent.py 存在", sa_py.is_file(), "文件缺失")
 
 if not sa_py.exists():
     _summary_exit()
@@ -223,7 +223,7 @@ print("\n▶️  [4] CLI 入口可执行")
 
 try:
     proc = subprocess.run(
-        ["uv", "run", "python", "week03/sql_agent.py",
+        ["uv", "run", "python", "agent/B17_22/sql_agent.py",
          "--db", str(test_db), "--query", "研发部有多少员工？"],
         capture_output=True, text=True, cwd=str(ROOT), timeout=15,
     )

@@ -15,10 +15,10 @@ AutoGen GroupChat 基础示例：Writer + Critic + User 轮流对话
 
 运行：
     # mock 模式（默认）
-    uv run python week06/autogen_groupchat_demo.py
+    uv run python agent/B31_33/autogen_groupchat_demo.py
 
     # 真实 LLM（先 export OPENAI_API_KEY=sk-xxx）
-    uv run python week06/autogen_groupchat_demo.py --real
+    uv run python agent/B31_33/autogen_groupchat_demo.py --real
 """
 
 from __future__ import annotations

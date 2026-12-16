@@ -1,5 +1,5 @@
 """
-week03/sql_agent.py — Task B18 SQLite NL→SQL Agent
+agent/B17_22/sql_agent.py — Task B18 SQLite NL→SQL Agent
 ===================================================
 功能：
     - get_schema(db_path)        → Schema 字典（表 + 列 + 类型）
@@ -13,7 +13,7 @@ week03/sql_agent.py — Task B18 SQLite NL→SQL Agent
     - 安全优先：黑名单拦截 DROP/DELETE/INSERT/UPDATE + 多语句分号
     - sqlite3.Row 返回 list[dict]，不是 tuple（经验 362423 的坑）
 
-运行：uv run python week03/sql_agent.py --db week03/test.db --query "研发部有多少员工？"
+运行：uv run python agent/B17_22/sql_agent.py --db agent/B17_22/test.db --query "研发部有多少员工？"
 """
 
 from __future__ import annotations

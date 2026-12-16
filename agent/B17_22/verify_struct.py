@@ -1,9 +1,9 @@
 """
-week03/verify_struct.py — Task B19 Pydantic 结构化 FunctionCall 验收
+agent/B17_22/verify_struct.py — Task B19 Pydantic 结构化 FunctionCall 验收
 ======================================================================
 验收项（来自 03_task_backlog.md B19）：
   - [ ] 返回合法 pydantic 对象，格式稳定
-运行：uv run python week03/verify_struct.py
+运行：uv run python agent/B17_22/verify_struct.py
 """
 
 from __future__ import annotations
@@ -13,8 +13,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK03 = ROOT / "week03"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK03 = ROOT / "agent/B17_22"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -50,7 +50,7 @@ def _summary_exit() -> None:
 print("\n📄 [1] struct_func_call.py 文件与结构")
 
 sfc_py = WEEK03 / "struct_func_call.py"
-check("week03/struct_func_call.py 存在", sfc_py.is_file(), "文件缺失")
+check("agent/B17_22/struct_func_call.py 存在", sfc_py.is_file(), "文件缺失")
 
 if not sfc_py.exists():
     _summary_exit()
@@ -183,7 +183,7 @@ print("\n▶️  [5] CLI 入口可执行")
 
 try:
     proc = subprocess.run(
-        ["uv", "run", "python", "week03/struct_func_call.py",
+        ["uv", "run", "python", "agent/B17_22/struct_func_call.py",
          "--query", "现在几点了？"],
         capture_output=True, text=True, cwd=str(ROOT), timeout=15,
     )

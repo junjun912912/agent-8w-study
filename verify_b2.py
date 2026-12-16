@@ -58,13 +58,13 @@ for pkg_import, label in [("loguru", "loguru"), ("dotenv", "python-dotenv"), ("p
 # ---------------------------------------------------------------------------
 # 2. utils/ 基础包结构
 # ---------------------------------------------------------------------------
-print("\n📁 [2] utils/ 基础包结构")
+print("\n📁 [2] observability/utils/ 基础包结构")
 
-utils_dir = ROOT / "utils"
-check("utils/ 目录存在", utils_dir.is_dir())
+utils_dir = ROOT / "observability/utils"
+check("observability/utils/ 目录存在", utils_dir.is_dir())
 
 init_file = utils_dir / "__init__.py"
-check("utils/__init__.py 存在", init_file.is_file(), "Python 包需要 __init__.py")
+check("observability/utils/__init__.py 存在", init_file.is_file(), "Python 包需要 __init__.py")
 
 # utils 应该能被导入
 try:
@@ -76,7 +76,7 @@ except Exception as e:
 # utils/__init__.py 中不能硬编码密钥
 if init_file.exists():
     text = init_file.read_text().lower()
-    check("utils/__init__.py 无硬编码密钥",
+    check("observability/utils/__init__.py 无硬编码密钥",
           not any(kw in text for kw in ["api_key", "secret", "token", "sk-"]),
           "疑似硬编码密钥")
 
@@ -84,10 +84,10 @@ if init_file.exists():
 # ---------------------------------------------------------------------------
 # 3. utils/logger.py — loguru 封装
 # ---------------------------------------------------------------------------
-print("\n🪵 [3] utils/logger.py")
+print("\n🪵 [3] observability/utils/logger.py")
 
 logger_file = utils_dir / "logger.py"
-check("utils/logger.py 存在", logger_file.is_file(), "文件缺失")
+check("observability/utils/logger.py 存在", logger_file.is_file(), "文件缺失")
 
 if logger_file.exists():
     ltext = logger_file.read_text()
@@ -106,10 +106,10 @@ if logger_file.exists():
 # ---------------------------------------------------------------------------
 # 4. utils/env.py — python-dotenv 封装
 # ---------------------------------------------------------------------------
-print("\n🔑 [4] utils/env.py")
+print("\n🔑 [4] observability/utils/env.py")
 
 env_file = utils_dir / "env.py"
-check("utils/env.py 存在", env_file.is_file(), "文件缺失")
+check("observability/utils/env.py 存在", env_file.is_file(), "文件缺失")
 
 if env_file.exists():
     etext = env_file.read_text()
@@ -128,10 +128,10 @@ if env_file.exists():
 # ---------------------------------------------------------------------------
 # 5. utils/sanitize.py — 输入清洗 + prompt 注入防护（AGENTS.md 第8条强制项）
 # ---------------------------------------------------------------------------
-print("\n🛡️  [5] utils/sanitize.py 输入清洗 & Prompt 注入防护")
+print("\n🛡️  [5] observability/utils/sanitize.py 输入清洗 & Prompt 注入防护")
 
 sanitize_file = utils_dir / "sanitize.py"
-check("utils/sanitize.py 存在", sanitize_file.is_file(), "文件缺失")
+check("observability/utils/sanitize.py 存在", sanitize_file.is_file(), "文件缺失")
 
 if sanitize_file.exists():
     stext = sanitize_file.read_text()

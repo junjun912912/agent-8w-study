@@ -1,5 +1,5 @@
 """
-week01/verify_main.py — Task B4 FastAPI hello demo 验收脚本
+rag/B1_10/verify_main.py — Task B4 FastAPI hello demo 验收脚本
 ===========================================================
 验收项：
   1. main.py 存在且能被导入
@@ -7,7 +7,7 @@ week01/verify_main.py — Task B4 FastAPI hello demo 验收脚本
   3. /docs 端点自动生成（Swagger UI）
   4. 示例端点可访问、返回正确 JSON
   5. 参数校验生效（Pydantic 模型 / Query 参数校验）
-运行：uv run python week01/verify_main.py
+运行：uv run python rag/B1_10/verify_main.py
 """
 
 from __future__ import annotations
@@ -19,8 +19,8 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK01 = ROOT / "week01"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK01 = ROOT / "rag/B1_10"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -72,7 +72,7 @@ def _summary_exit() -> None:
 print("\n📄 [1] main.py 存在性与可导入性")
 
 main_py = WEEK01 / "main.py"
-check("week01/main.py 存在", main_py.is_file(), "文件缺失")
+check("rag/B1_10/main.py 存在", main_py.is_file(), "文件缺失")
 
 if not main_py.exists():
     _summary_exit()

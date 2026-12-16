@@ -3,5 +3,5 @@
   "agent_name": "数据分析师",
   "task_description": "收集「LLM Agent 趋势」相关的公开数据：市场规模、融资额、主要玩家数量、增长率、Google Trends、GitHub Stars（如是开源）。输出数据表格 + 来源链接。",
   "output": "(dry-run: 不调 LLM，只写 step_n.json 产物)",
-  "created_at": "2026-12-15T20:18:16.721135"
+  "created_at": "2026-12-16T11:39:46.417745"
 }

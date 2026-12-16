@@ -1,5 +1,5 @@
 """
-utils/logger.py — 统一日志封装（loguru）
+observability/utils/logger.py — 统一日志封装（loguru）
 ========================================
 功能：
     - 统一日志格式，携带 trace_id / module / level / time

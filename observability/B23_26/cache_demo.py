@@ -1,5 +1,5 @@
 """
-week04/cache_demo.py — Task B24 Redis 缓存装饰器 + 自动降级
+observability/B23_26/cache_demo.py — Task B24 Redis 缓存装饰器 + 自动降级
 ==============================================================
 核心能力（backlog 验收项）：
     ✅ 重复请求命中缓存（第二次不触发真实函数）
@@ -16,7 +16,7 @@ week04/cache_demo.py — Task B24 Redis 缓存装饰器 + 自动降级
     演示函数：
         fetch_data(key)  — 带 sleep 的"慢"函数，重复调用会命中缓存
 
-运行：uv run python week04/cache_demo.py
+运行：uv run python observability/B23_26/cache_demo.py
 """
 
 from __future__ import annotations

@@ -1,10 +1,10 @@
 """
-week03/verify_react.py — Task B17 ReAct Agent + 自定义工具 验收
+agent/B17_22/verify_react.py — Task B17 ReAct Agent + 自定义工具 验收
 ===============================================================
 验收项（来自 03_task_backlog.md B17）：
   - [ ] 自动调用工具
   - [ ] 完整 Thought 链路
-运行：uv run python week03/verify_react.py
+运行：uv run python agent/B17_22/verify_react.py
 """
 
 from __future__ import annotations
@@ -14,8 +14,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK03 = ROOT / "week03"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK03 = ROOT / "agent/B17_22"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -51,7 +51,7 @@ def _summary_exit() -> None:
 print("\n📄 [1] react_demo.py 文件与结构")
 
 rd_py = WEEK03 / "react_demo.py"
-check("week03/react_demo.py 存在", rd_py.is_file(), "文件缺失")
+check("agent/B17_22/react_demo.py 存在", rd_py.is_file(), "文件缺失")
 
 if not rd_py.exists():
     _summary_exit()
@@ -172,7 +172,7 @@ print("\n▶️  [4] CLI 入口 + Thought 链路打印")
 
 try:
     proc = subprocess.run(
-        ["uv", "run", "python", "week03/react_demo.py",
+        ["uv", "run", "python", "agent/B17_22/react_demo.py",
          "--query", "现在几点了？", "--max-steps", "5"],
         capture_output=True, text=True, cwd=str(ROOT), timeout=15,
     )

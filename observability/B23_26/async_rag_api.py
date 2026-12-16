@@ -1,5 +1,5 @@
 """
-week04/async_rag_api.py — Task B25 aiohttp 异步并发 RAG 接口
+observability/B23_26/async_rag_api.py — Task B25 aiohttp 异步并发 RAG 接口
 ==============================================================
 核心能力（backlog 验收项）：
     ✅ 并发请求不阻塞
@@ -19,7 +19,7 @@ week04/async_rag_api.py — Task B25 aiohttp 异步并发 RAG 接口
     总耗时 ≈ max(1s, 1s) = ~1.1s  （并发 ✅）
     非 ≈ 1s + 1s = 2s              （串行 ❌）
 
-运行：uv run python week04/async_rag_api.py --port 8010
+运行：uv run python observability/B23_26/async_rag_api.py --port 8010
 """
 
 from __future__ import annotations

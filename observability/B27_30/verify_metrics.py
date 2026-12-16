@@ -1,9 +1,9 @@
 """
-week05/verify_metrics.py — Task B28 Prometheus 埋点 验收
+observability/B27_30/verify_metrics.py — Task B28 Prometheus 埋点 验收
 ==========================================================
 验收项（来自 03_task_backlog.md B28）：
   - [ ] /metrics 端点输出对应指标，随请求变化
-运行：uv run python week05/verify_metrics.py
+运行：uv run python observability/B27_30/verify_metrics.py
 """
 
 from __future__ import annotations
@@ -15,8 +15,8 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK05 = ROOT / "week05"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK05 = ROOT / "observability/B27_30"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -113,7 +113,7 @@ def _parse_counter(body: str, metric: str, label_key: str = "endpoint",
 print("\n📄 [1] metrics_api.py 文件与结构")
 
 ma_py = WEEK05 / "metrics_api.py"
-check("week05/metrics_api.py 存在", ma_py.is_file(), "文件缺失")
+check("observability/B27_30/metrics_api.py 存在", ma_py.is_file(), "文件缺失")
 
 if not ma_py.exists():
     _summary_exit()

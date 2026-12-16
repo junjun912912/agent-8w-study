@@ -3,7 +3,7 @@ verify_customer_service.py — B34 智能客服 RAG 项目验证
 ========================================================
 静态：文件结构 + import + 核心类签名 + YAML 语法
 动态：FastAPI 拉起 + 7 条路由测试 + Prometheus /metrics
-运行：uv run python project_customer_service/verify_customer_service.py
+运行：uv run python business.customer_service/verify_customer_service.py
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent.parent.parent
 PASS = FAIL = 0
 FAIL_REASONS = []
 SKIP = 0
@@ -183,7 +183,7 @@ env = os.environ.copy()
 env["CS_PORT"] = str(PORT)
 proc = subprocess.Popen(
     [sys.executable, "-m", "uv", "run", "python", "-m",
-     "project_customer_service.app.api"],
+     "business.customer_service.app.api"],
     cwd=str(ROOT.parent), env=env,
     stdout=subprocess.PIPE, stderr=subprocess.PIPE,
 )

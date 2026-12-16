@@ -1,5 +1,5 @@
 """
-utils/env.py — 环境变量加载封装（python-dotenv）
+observability/utils/env.py — 环境变量加载封装（python-dotenv）
 ================================================
 功能：
     - 自动加载 .env.local → .env.example（优先级：本地私有 > 占位模板）

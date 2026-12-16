@@ -1,5 +1,5 @@
 """
-week02/verify_adv_rag.py — Task B16 Advanced RAG API 验收
+rag/B11_16/verify_adv_rag.py — Task B16 Advanced RAG API 验收
 =========================================================
 验收项（来自 03_task_backlog.md B16）：
   - [ ] 和 week01 同测试集，RAGAs 指标提升
@@ -7,7 +7,7 @@ week02/verify_adv_rag.py — Task B16 Advanced RAG API 验收
       * Answer Relevancy 提升（Week01 基线 = 0.1698）
 静态：Milvus + HyDE + 混合检索 + rerank 全部串联
 动态：跑 rag_eval.py 同 eval_dataset.json，对比指标
-运行：uv run python week02/verify_adv_rag.py
+运行：uv run python rag/B11_16/verify_adv_rag.py
 """
 
 from __future__ import annotations
@@ -17,9 +17,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK01 = ROOT / "week01"
-WEEK02 = ROOT / "week02"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK01 = ROOT / "rag/B1_10"
+WEEK02 = ROOT / "rag/B11_16"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 SKIP_COUNT = 0
@@ -70,7 +70,7 @@ W1_RELEVANCY = 0.1698
 print("\n📄 [1] advanced_rag_api.py 文件与结构")
 
 aa_py = WEEK02 / "advanced_rag_api.py"
-check("week02/advanced_rag_api.py 存在", aa_py.is_file(), "文件缺失")
+check("rag/B11_16/advanced_rag_api.py 存在", aa_py.is_file(), "文件缺失")
 
 if not aa_py.exists():
     _summary_exit()
@@ -228,7 +228,7 @@ print("\n▶️  [4] CLI 入口可执行")
 
 try:
     proc = subprocess.run(
-        ["uv", "run", "python", "week02/advanced_rag_api.py",
+        ["uv", "run", "python", "rag/B11_16/advanced_rag_api.py",
          "--query", "what is retrieval augmented generation", "--top-k", "3"],
         capture_output=True, text=True, cwd=str(ROOT), timeout=30,
     )

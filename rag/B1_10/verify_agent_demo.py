@@ -1,5 +1,5 @@
 """
-week01/verify_agent_demo.py — Task B5 LangChain v1 时间工具 Agent 验收脚本
+rag/B1_10/verify_agent_demo.py — Task B5 LangChain v1 时间工具 Agent 验收脚本
 ==========================================================================
 验收项：
   1. agent_demo.py 存在且可导入
@@ -7,7 +7,7 @@ week01/verify_agent_demo.py — Task B5 LangChain v1 时间工具 Agent 验收�
   3. Agent 能完成 Thought → Action → Observation 链路
   4. 返回正确的时间（或包含时间信息的回答）
   5. 无硬编码密钥；所有函数有 docstring
-运行：uv run python week01/verify_agent_demo.py
+运行：uv run python rag/B1_10/verify_agent_demo.py
 """
 
 from __future__ import annotations
@@ -20,8 +20,8 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK01 = ROOT / "week01"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK01 = ROOT / "rag/B1_10"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -64,7 +64,7 @@ def _get_current_time_str() -> str:
 print("\n📄 [1] agent_demo.py 文件与结构")
 
 agent_py = WEEK01 / "agent_demo.py"
-check("week01/agent_demo.py 存在", agent_py.is_file(), "文件缺失")
+check("rag/B1_10/agent_demo.py 存在", agent_py.is_file(), "文件缺失")
 
 if not agent_py.exists():
     _summary_exit()
@@ -136,7 +136,7 @@ print("\n🤖 [4] 运行 Agent demo，验证链路")
 try:
     # agent_demo.py 应有 __main__ 入口，运行一次看输出
     proc = subprocess.run(
-        ["uv", "run", "python", "week01/agent_demo.py"],
+        ["uv", "run", "python", "rag/B1_10/agent_demo.py"],
         capture_output=True, text=True, cwd=str(ROOT), timeout=60,
     )
     combined = proc.stdout + proc.stderr

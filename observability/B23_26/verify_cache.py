@@ -1,9 +1,9 @@
 """
-week04/verify_cache.py — Task B24 Redis 缓存装饰器 验收
+observability/B23_26/verify_cache.py — Task B24 Redis 缓存装饰器 验收
 ======================================================
 验收项（来自 03_task_backlog.md B24）：
   - [ ] 重复请求命中缓存
-运行：uv run python week04/verify_cache.py
+运行：uv run python observability/B23_26/verify_cache.py
 """
 
 from __future__ import annotations
@@ -15,8 +15,8 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK04 = ROOT / "week04"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK04 = ROOT / "observability/B23_26"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -61,7 +61,7 @@ def _summary_exit() -> None:
 print("\n📄 [1] cache_demo.py 文件与结构")
 
 cd_py = WEEK04 / "cache_demo.py"
-check("week04/cache_demo.py 存在", cd_py.is_file(), "文件缺失")
+check("observability/B23_26/cache_demo.py 存在", cd_py.is_file(), "文件缺失")
 
 if not cd_py.exists():
     _summary_exit()

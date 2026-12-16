@@ -76,7 +76,7 @@ except ImportError as e:
 # ===========================================================================
 print("\n💬 [1] B31 autogen_groupchat_demo.py")
 
-b31 = ROOT / "week06" / "autogen_groupchat_demo.py"
+b31 = ROOT / "agent/B31_33" / "autogen_groupchat_demo.py"
 check("文件存在", b31.is_file(), "缺失")
 if b31.exists():
     t = b31.read_text()
@@ -111,7 +111,7 @@ r = subprocess.run(
 check("B31 mock 模式 exit=0", r.returncode == 0, f"stderr={r.stderr[:200]}")
 
 # 读产物
-b31_result = ROOT / "week06" / "_b31_result.json"
+b31_result = ROOT / "agent/B31_33" / "_b31_result.json"
 if b31_result.exists():
     try:
         data = json.loads(b31_result.read_text())
@@ -134,7 +134,7 @@ else:
 # ===========================================================================
 print("\n👥 [2] B32 autogen_dev_team.py")
 
-b32 = ROOT / "week06" / "autogen_dev_team.py"
+b32 = ROOT / "agent/B31_33" / "autogen_dev_team.py"
 check("文件存在", b32.is_file(), "缺失")
 if b32.exists():
     t = b32.read_text()
@@ -163,7 +163,7 @@ r = subprocess.run(
 )
 check("B32 mock 模式 exit=0", r.returncode == 0, f"stderr={r.stderr[:200]}")
 
-b32_result = ROOT / "week06" / "_b32_result.json"
+b32_result = ROOT / "agent/B31_33" / "_b32_result.json"
 if b32_result.exists():
     try:
         data = json.loads(b32_result.read_text())
@@ -184,7 +184,7 @@ if b32_result.exists():
 # ===========================================================================
 print("\n✈️  [3] B33 crewai_travel_crew.py")
 
-b33 = ROOT / "week06" / "crewai_travel_crew.py"
+b33 = ROOT / "agent/B31_33" / "crewai_travel_crew.py"
 check("文件存在", b33.is_file(), "缺失")
 if b33.exists():
     t = b33.read_text()
@@ -213,7 +213,7 @@ r = subprocess.run(
 )
 check("B33 dry-run exit=0", r.returncode == 0, f"stderr={r.stderr[:200]}")
 
-b33_result = ROOT / "week06" / "_b33_result.json"
+b33_result = ROOT / "agent/B31_33" / "_b33_result.json"
 if b33_result.exists():
     try:
         data = json.loads(b33_result.read_text())

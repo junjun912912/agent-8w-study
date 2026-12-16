@@ -1,5 +1,5 @@
 """
-utils/sanitize.py — 用户输入清洗 & Prompt 注入防护
+observability/utils/sanitize.py — 用户输入清洗 & Prompt 注入防护
 ===================================================
 遵循：AGENTS.md 第 8 条强制原则 & 02_spec.md 第 2 节
 

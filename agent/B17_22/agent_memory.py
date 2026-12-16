@@ -1,5 +1,5 @@
 """
-week03/agent_memory.py — Task B20 LangGraph Thread 隔离 + 重启恢复
+agent/B17_22/agent_memory.py — Task B20 LangGraph Thread 隔离 + 重启恢复
 ===================================================================
 核心能力：
     1. 不同 thread_id → 记忆完全隔离
@@ -19,7 +19,7 @@ week03/agent_memory.py — Task B20 LangGraph Thread 隔离 + 重启恢复
         Thread A: "我叫张三" → "我刚才说叫什么？" → 应答"张三"
         Thread B: 同问 → 应答"不知道"（隔离）
         重启 Thread A → 依然答"张三"（恢复）
-运行：uv run python week03/agent_memory.py --thread-id t1 --message "我叫李四"
+运行：uv run python agent/B17_22/agent_memory.py --thread-id t1 --message "我叫李四"
 """
 
 from __future__ import annotations

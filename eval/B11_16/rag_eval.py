@@ -1,5 +1,5 @@
 """
-week02/rag_eval.py — Task B13 RAGAs 评估脚本
+rag/B11_16/rag_eval.py — Task B13 RAGAs 评估脚本
 ================================================
 功能：
     - 加载 eval_dataset.json 测试数据集
@@ -24,7 +24,7 @@ week02/rag_eval.py — Task B13 RAGAs 评估脚本
         再加 IDF 加权（稀有词命中权重更高）
         relevancy = overlap_ratio * 0.5 + idf_score * 0.5
 
-运行：uv run python week02/rag_eval.py
+运行：uv run python rag/B11_16/rag_eval.py
 """
 
 from __future__ import annotations

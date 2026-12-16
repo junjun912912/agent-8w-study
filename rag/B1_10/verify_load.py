@@ -1,5 +1,5 @@
 """
-week01/verify_load.py — Task B6 PDF 加载 + 递归切分 验收脚本
+rag/B1_10/verify_load.py — Task B6 PDF 加载 + 递归切分 验收脚本
 ============================================================
 验收项：
   1. load_split.py 存在且有 docstring
@@ -8,7 +8,7 @@ week01/verify_load.py — Task B6 PDF 加载 + 递归切分 验收脚本
   4. PDF 至少读出 1 页文本，递归切分出多个 chunk
   5. chunk 重叠 / 尺寸合理，文本预览输出
 
-运行：uv run python week01/verify_load.py
+运行：uv run python rag/B1_10/verify_load.py
 """
 
 from __future__ import annotations
@@ -18,8 +18,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK01 = ROOT / "week01"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK01 = ROOT / "rag/B1_10"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -159,7 +159,7 @@ else:
 print("\n📄 [1] load_split.py 文件与结构")
 
 load_py = WEEK01 / "load_split.py"
-check("week01/load_split.py 存在", load_py.is_file(), "文件缺失")
+check("rag/B1_10/load_split.py 存在", load_py.is_file(), "文件缺失")
 
 if not load_py.exists():
     _summary_exit()
@@ -274,7 +274,7 @@ print("\n▶️  [5] CLI 入口（__main__）可执行")
 
 try:
     proc = subprocess.run(
-        ["uv", "run", "python", "week01/load_split.py", str(demo_pdf)],
+        ["uv", "run", "python", "rag/B1_10/load_split.py", str(demo_pdf)],
         capture_output=True, text=True, cwd=str(ROOT), timeout=30,
     )
     combined = proc.stdout + proc.stderr

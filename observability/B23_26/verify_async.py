@@ -1,9 +1,9 @@
 """
-week04/verify_async.py — Task B25 aiohttp 异步并发 验收
+observability/B23_26/verify_async.py — Task B25 aiohttp 异步并发 验收
 ======================================================
 验收项（来自 03_task_backlog.md B25）：
   - [ ] 并发请求不阻塞
-运行：uv run python week04/verify_async.py
+运行：uv run python observability/B23_26/verify_async.py
 """
 
 from __future__ import annotations
@@ -15,8 +15,8 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK04 = ROOT / "week04"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK04 = ROOT / "observability/B23_26"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -52,7 +52,7 @@ def _summary_exit() -> None:
 print("\n📄 [1] async_rag_api.py 文件与结构")
 
 aa_py = WEEK04 / "async_rag_api.py"
-check("week04/async_rag_api.py 存在", aa_py.is_file(), "文件缺失")
+check("observability/B23_26/async_rag_api.py 存在", aa_py.is_file(), "文件缺失")
 
 if not aa_py.exists():
     _summary_exit()

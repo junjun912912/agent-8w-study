@@ -1,5 +1,5 @@
 """
-week02/verify_parse.py — Task B15 复杂 PDF 解析（含表格）验收
+rag/B11_16/verify_parse.py — Task B15 复杂 PDF 解析（含表格）验收
 ================================================================
 验收项（来自 03_task_backlog.md B15）：
   - [ ] 表格文本成功提取
@@ -12,8 +12,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-WEEK02 = ROOT / "week02"
+ROOT = Path(__file__).resolve().parent.parent.parent
+WEEK02 = ROOT / "rag/B11_16"
 PASS_COUNT = 0
 FAIL_COUNT = 0
 FAIL_REASONS: list[str] = []
@@ -62,7 +62,7 @@ check("demo_complex.pdf 存在", complex_pdf.exists(), "文件缺失")
 print("\n📄 [1] parse_complex_pdf.py 文件与结构")
 
 pc_py = WEEK02 / "parse_complex_pdf.py"
-check("week02/parse_complex_pdf.py 存在", pc_py.is_file(), "文件缺失")
+check("rag/B11_16/parse_complex_pdf.py 存在", pc_py.is_file(), "文件缺失")
 
 if not pc_py.exists():
     _summary_exit()
@@ -173,7 +173,7 @@ print("\n▶️  [3] CLI 入口可执行")
 
 try:
     proc = subprocess.run(
-        ["uv", "run", "python", "week02/parse_complex_pdf.py",
+        ["uv", "run", "python", "rag/B11_16/parse_complex_pdf.py",
          "--pdf", str(complex_pdf)],
         capture_output=True, text=True, cwd=str(ROOT), timeout=15,
     )

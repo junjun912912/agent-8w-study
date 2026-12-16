@@ -1,10 +1,10 @@
 """
-week03/make_test_db.py — 生成 test.db fixture
+agent/B17_22/make_test_db.py — 生成 test.db fixture
 ================================================
 包含：
   departments (5 条)
   employees   (20 条，含 name/age/department_id/salary/hire_date)
-运行：uv run python week03/make_test_db.py
+运行：uv run python agent/B17_22/make_test_db.py
 """
 
 from __future__ import annotations

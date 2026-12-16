@@ -1,5 +1,5 @@
 """
-week02/advanced_rag_api.py — Task B16 增强版 RAG API
+rag/B11_16/advanced_rag_api.py — Task B16 增强版 RAG API
 ======================================================
 串联 Week01 + Week02 全部组件：
     B11  HyDE + MultiQuery       (week02.query_transform)
@@ -17,7 +17,7 @@ week02/advanced_rag_api.py — Task B16 增强版 RAG API
     - Milvus 可用 → 真存真用；不可用 → 自动降级 Chroma
     - HyDE/MultiQuery/混合检索/rerank 全部可开关
     - B13 rag_eval.py 同 eval_dataset.json 评估
-运行：uv run python week02/advanced_rag_api.py --pdf week01/demo.pdf --query "what is RAG"
+运行：uv run python rag/B11_16/advanced_rag_api.py --pdf rag/B1_10/demo.pdf --query "what is RAG"
 """
 
 from __future__ import annotations

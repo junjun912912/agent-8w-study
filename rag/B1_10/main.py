@@ -1,5 +1,5 @@
 """
-week01/main.py — Task B4 FastAPI Hello Demo
+rag/B1_10/main.py — Task B4 FastAPI Hello Demo
 ============================================
 功能：
     - 基础 FastAPI 应用骨架

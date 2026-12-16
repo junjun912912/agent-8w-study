@@ -1,5 +1,5 @@
 """
-week02/milvus_demo.py — Task B14 Milvus SDK CRUD 演示
+rag/B11_16/milvus_demo.py — Task B14 Milvus SDK CRUD 演示
 ======================================================
 功能：
     - FastHash 300 维 embedding（与 B7 Chroma 一致，零外部依赖）
@@ -7,12 +7,12 @@ week02/milvus_demo.py — Task B14 Milvus SDK CRUD 演示
     - Milvus 连接失败自动降级 Chroma fallback
 
 设计说明：
-    - 向量维度 300（与 week01/vector_store.py 的 FastHashEmbedding 对齐）
+    - 向量维度 300（与 rag/B1_10/vector_store.py 的 FastHashEmbedding 对齐）
     - 优先用 Milvus Python SDK（pymilvus），连接失败 → 自动降级
-    - 降级 fallback 用 week01/vector_store Chroma 做验证
+    - 降级 fallback 用 rag/B1_10/vector_store Chroma 做验证
     - 不需要真实 embedding 模型（零 ONNX / sentence-transformers 依赖）
 
-运行：uv run python week02/milvus_demo.py --pdf week01/demo.pdf --query "what is RAG"
+运行：uv run python rag/B11_16/milvus_demo.py --pdf rag/B1_10/demo.pdf --query "what is RAG"
 """
 
 from __future__ import annotations
@@ -282,7 +282,7 @@ def _fallback_search(query_vector: List[float], query_text: str, top_k: int = 5,
         query_vector:  查询向量（FastHash）
         query_text:    原始 query 文本
         top_k:         返回条数
-        pdf_path:      用于 fallback 的 PDF 文件路径（默认 week01/demo.pdf）
+        pdf_path:      用于 fallback 的 PDF 文件路径（默认 rag/B1_10/demo.pdf）
 
     Returns:
         list[dict] — [{text, distance, source="chroma_fallback"}]
@@ -409,7 +409,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Milvus CRUD Demo")
     parser.add_argument("--pdf", default=None,
-                        help="PDF 文件路径（默认 week01/demo.pdf）")
+                        help="PDF 文件路径（默认 rag/B1_10/demo.pdf）")
     parser.add_argument("--query", default="what is retrieval augmented generation",
                         help="查询文本")
     parser.add_argument("--top-k", type=int, default=4, help="返回条数")

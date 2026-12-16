@@ -1,9 +1,9 @@
 """
-week02/make_complex_pdf.py — 生成带表格的 demo_complex.pdf
+rag/B11_16/make_complex_pdf.py — 生成带表格的 demo_complex.pdf
 =============================================================
 用于 Task B15 parse_complex_pdf.py 测试 fixture。
 包含：1 段正文 + 2 张表格（简易数据表）。
-运行：uv run python week02/make_complex_pdf.py
+运行：uv run python rag/B11_16/make_complex_pdf.py
 """
 
 from __future__ import annotations
