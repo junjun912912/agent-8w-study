@@ -146,7 +146,7 @@ PORT = 8765
 proc = None
 try:
     proc = subprocess.Popen(
-        ["uv", "run", "uvicorn", "week01.main:app",
+        ["uv", "run", "uvicorn", "rag.B1_10.main:app",
          "--host", "127.0.0.1", "--port", str(PORT),
          "--log-level", "warning"],
         cwd=str(ROOT),

@@ -5,7 +5,7 @@ rag/B1_10/main.py — Task B4 FastAPI Hello Demo
     - 基础 FastAPI 应用骨架
     - 3 个业务端点：/hello /greet/{name} /items
     - 其中 /items 的 Query 参数 limit 带整数校验，演示 FastAPI 自动 422 行为
-运行：uv run uvicorn week01.main:app --reload --port 8000
+运行：uv run uvicorn rag.B1_10.main:app --reload --port 8000
 打开：http://localhost:8000/docs
 """
 

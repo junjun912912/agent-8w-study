@@ -15,7 +15,7 @@ rag/B11_16/hybrid_retrieve.py — Task B12 BM25+向量融合 + cross-encoder rer
         加确定性扰动，确保顺序变化可观测）
 
 依赖：
-    - week01.vector_store  — build_vector_store + query（已交付）
+    - rag.B1_10.vector_store  — build_vector_store + query（已交付）
     - 无额外 pip 依赖（纯 Python 实现 BM25 + rerank）
 
 运行：uv run python rag/B11_16/hybrid_retrieve.py --pdf rag/B1_10/demo.pdf --query "what is RAG"

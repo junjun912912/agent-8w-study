@@ -10,7 +10,7 @@ services:
   rag-api:
     build:
       context: .
-      dockerfile: week01/Dockerfile
+      dockerfile: rag/B1_10/Dockerfile
     container_name: agent-8w-week01-rag-api
     image: agent-8w-week01:latest
     restart: unless-stopped

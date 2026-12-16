@@ -7,7 +7,7 @@ rag/B1_10/rag_api.py — Task B9 FastAPI 封装 RAG 接口
     - GET  /docs     — FastAPI 自动生成 Swagger UI（可调试 /api/ask）
 
 依赖（B8 已交付）：
-    - week01.rag_core.RAGCore
+    - rag.B1_10.rag_core.RAGCore
 
 设计说明：
     - RAGCore 采用 **模块级单例 + 惰性初始化**：
@@ -16,7 +16,7 @@ rag/B1_10/rag_api.py — Task B9 FastAPI 封装 RAG 接口
     - 请求/响应用 Pydantic BaseModel，FastAPI 自动做参数校验（返回 422）
     - 不暴露底层 Chroma / PDF 细节，只输出 answer / grounded / sources
 
-运行：uv run uvicorn week01.rag_api:app --host 0.0.0.0 --port 8001 --reload
+运行：uv run uvicorn rag.B1_10.rag_api:app --host 0.0.0.0 --port 8001 --reload
 打开：http://localhost:8001/docs  → Swagger UI 直接调试
 """
 

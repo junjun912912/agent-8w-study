@@ -2,18 +2,18 @@
 rag/B1_10/rag_core.py — Task B8 RAG 核心链路（检索 → prompt → 生成）
 =================================================================
 功能：
-    - RAGCore 类：封装 load_split + vector_store + fake_llm 完整链路
+    - RAGCore 类：封装 verify_load + vector_store + fake_llm 完整链路
     - ask(question) → 返回 {answer, sources, grounded}
     - 文档内问题：基于检索到的 context 生成正确回答
     - 文档外问题：拒绝编造（"文档中没有相关信息"）
 
 依赖（B6 + B7 已交付）：
-    - week01.load_split   → load_pdf + recursive_split
-    - week01.vector_store → build_vector_store + query
+    - rag.B1_10.verify_load   → load_pdf + recursive_split
+    - rag.B1_10.vector_store → build_vector_store + query
 
 设计说明：
     - LLM 层用 FakeRAGLLM（无真实 API Key），根据检索结果的 grounded 状态
-      动态选择预设回答 / 拒答语；week01 后半段会接入真实 LLM（走 .env.local）
+      动态选择预设回答 / 拒答语；rag.B1_10.vector_store 后半段会接入真实 LLM（走 .env.local）
     - Prompt 组装遵循 RAGAs 标准：system + context + question 三段式
     - ask() 返回结构化 dict，方便 verify 脚本断言
 

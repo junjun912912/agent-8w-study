@@ -296,7 +296,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Chroma Vector Store Demo")
-    parser.add_argument("pdf_path", nargs="?", default=str(ROOT / "week01" / "demo.pdf"),
+    parser.add_argument("pdf_path", nargs="?", default=str(ROOT / "B1_10" / "demo.pdf"),
                         help="PDF 文件路径（默认 rag/B1_10/demo.pdf）")
     parser.add_argument("--top-k", type=int, default=3, help="检索返回条数（默认 3）")
     parser.add_argument("--embedding", choices=["default", "st", "chroma-ef"], default="default",

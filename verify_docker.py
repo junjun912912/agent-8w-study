@@ -1,5 +1,5 @@
 """
-verify_docker.py — Task B10 week01 容器化 验收脚本
+verify_docker.py — Task B10 rag.B1_10 容器化 验收脚本
 =====================================================
 两层验收：
   1. 静态（必过）：Dockerfile 结构 + compose YAML 合法性 + 关键配置
@@ -109,9 +109,9 @@ if df.exists():
           f"EXPOSE 行: {port_match}")
 
     # CMD 启动 uvicorn + rag_api
-    check("CMD 启动 uvicorn week01.rag_api:app",
-          "week01.rag_api:app" in txt and "uvicorn" in txt,
-          "未找到 uvicorn week01.rag_api:app")
+    check("CMD 启动 uvicorn rag.B1_10.rag_api:app",
+          "rag.B1_10.rag_api:app" in txt and "uvicorn" in txt,
+          "未找到 uvicorn rag.B1_10.rag_api:app")       
 
     # HEALTHCHECK
     check("Dockerfile 有 HEALTHCHECK 指令", "HEALTHCHECK" in txt.upper(),

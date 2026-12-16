@@ -55,6 +55,55 @@ def load_pdf(pdf_path: str | Path) -> List[str]:
     return pages
 
 
+def load_markdown(md_path: str | Path) -> str:
+    """读取 Markdown 文件，返回完整文本字符串。
+
+    Markdown 结构（# / ## / --- / ``` 代码块）在 recursive_split 里
+    会被 \n\n 分隔符自然切分，不需要单独解析 AST。
+
+    Args:
+        md_path: .md 文件路径
+
+    Returns:
+        完整文本（去掉 Markdown 标记后，纯文本）
+    """
+    path = Path(md_path)
+    if not path.exists():
+        raise FileNotFoundError(f"Markdown 不存在: {path}")
+    if path.suffix.lower() not in (".md", ".markdown"):
+        raise ValueError(f"文件不是 Markdown: {path}")
+
+    text = path.read_text(encoding="utf-8")
+    # 简单清理：去掉代码块围栏、图片语法（保留链接文本）
+    text = re.sub(r"```[\s\S]*?```", "[代码块]", text)  # 代码块内容保留标记
+    text = re.sub(r"!\[[^\]]*\]\([^)]+\)", "", text)     # 去掉图片
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text) # 链接只保留文字
+    # 把标题降级：# 标题 → 标题（保留内容，让切分正常工作）
+    text = re.sub(r"^#{1,6}\s*", "", text, flags=re.MULTILINE)
+    return text.strip()
+
+
+def load_document(file_path: str | Path) -> str | List[str]:
+    """统一入口：按文件后缀自动选 load_pdf / load_markdown。
+
+    Args:
+        file_path: 支持 .pdf / .md / .markdown / .txt
+
+    Returns:
+        .pdf → List[str]（逐页）
+        .md / .txt → str（完整文本）
+    """
+    path = Path(file_path)
+    suffix = path.suffix.lower()
+    if suffix == ".pdf":
+        return load_pdf(str(path))
+    if suffix in (".md", ".markdown"):
+        return load_markdown(str(path))
+    if suffix == ".txt":
+        return path.read_text(encoding="utf-8")
+    raise ValueError(f"不支持的文件类型: {suffix}")
+
+
 # ===========================================================================
 # Step 2：递归字符切分
 # ===========================================================================
